@@ -489,10 +489,12 @@ button.go.done-btn,button.go.done-btn:hover{background:#0a7a3a;color:#fff}button
    var n=(w&&w.ok&&w.orderNumber)||('G'+Date.now().toString(36).toUpperCase().slice(-6));
    var link=(w&&w.ok&&w.paymentUrl)||'';
    d['Gown Handoff']=(d['Gown Handoff']||'').indexOf('Option 1')===0?'Mail in Kit':'Store Drop-off Kit';
-   d['Order Number']=n;d['Store Credit']='$25 in-store cleaning credit promised to this customer';d['Order Total']='$'+t+' (before sales tax)';
+   var np=function(v){return String(v||'').replace(/\s*\(\+\$[\d,.]+\)/g,'').replace(/\s*[-\u2013\u2014]\s*\$[\d,.]+/g,'');};
+   var en='CC-'+String(d['Phone']||'').replace(/\D/g,'');
+   d['Order Number']=en;
+   d['Package']=np(d['Package']);d['Declared Value']=np(d['Declared Value']);if(d['Add-ons'])d['Add-ons']=np(d['Add-ons']);
    d['Invoice Created']=w&&w.ok?('Yes. Invoice '+w.invoiceId+(link?'':' (pay link pending)')):'NO - create invoice manually';
-   if(link)d['Pay Link']=link;
-   d._subject='Gown Order '+n+' - '+d['First Name']+' '+d['Last Name']+' - $'+t;
+   d._subject='Gown Order '+en+' - '+d['First Name']+' '+d['Last Name'];
    d._replyto=d['Email'];d._template='table';d._captcha='false';
    return fetch('https://formsubmit.co/ajax/eicctexas@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)})
    .then(function(r){return r.json();})
