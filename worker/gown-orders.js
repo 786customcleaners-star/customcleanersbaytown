@@ -152,8 +152,12 @@ async function checkPaidOrders(env) {
         const inv = await api(env, token, 'GET', '/invoices/' + o.invoiceId);
         if (!o.loggedFields) { console.log('invoice fields', Object.keys(inv || {}).join(','), 'status=', inv && inv.status); o.loggedFields = true; }
         const p = paymentState(inv || {}, o.total);
+        console.log('paid check', o.orderNumber, JSON.stringify(p));
+        // Test switch: with TEST_MODE = "true", a partial payment counts as full, but ONLY for orders whose Notes contain "TEST".
+        const isTest = env.TEST_MODE === 'true' && /\btest\b/i.test(o.notes || '');
+        if (isTest && p.state === 'partial') p.state = 'paid';
         if (p.state === 'paid') {
-          if (await sendEmail(env.NOTIFY_TO, 'PAID - Gown Order ' + o.orderNumber + ' - ' + o.name + ' - Mail in Kit', orderFields(o, p))) {
+          if (await sendEmail(env.NOTIFY_TO, (isTest ? 'TEST - ' : '') + 'PAID - Gown Order ' + o.orderNumber + ' - ' + o.name + ' - Mail in Kit', orderFields(o, p))) {
             o.status = 'sent';
             o.sentAt = new Date().toISOString();
           }
