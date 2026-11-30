@@ -486,7 +486,8 @@ button.go.done-btn,button.go.done-btn:hover{background:#0a7a3a;color:#fff}button
   fetch(WORKER,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(order)})
   .then(function(r){return r.ok?r.json().catch(function(){return null;}):null;},function(){return null;})
   .then(function(w){
-   var n='CC-'+String(d['Phone']||'').replace(/\D/g,'');
+   var seq=(w&&w.ok&&/^CC-\d+$/.test(w.orderNumber||''))?w.orderNumber:('CC-'+String(Date.now()).slice(-4));
+   var n=seq+'-'+String(d['Phone']||'').replace(/\D/g,'');
    var link=(w&&w.ok&&w.paymentUrl)||'';
    d['Gown Handoff']=(d['Gown Handoff']||'').indexOf('Option 1')===0?'Mail in Kit':'Store Drop-off Kit';
    var np=function(v){return String(v||'').replace(/\s*\(\+\$[\d,.]+\)/g,'').replace(/\s*[-\u2013\u2014]\s*\$[\d,.]+/g,'');};
