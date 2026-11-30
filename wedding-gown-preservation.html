@@ -46,7 +46,8 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--tag);border-colo
 .hp{display:none}
 textarea{min-height:110px;resize:vertical}.req{color:#b3121c}.intro{font-size:1.1rem;margin:0 0 1.5rem}
 button.go{background:var(--ink);color:#fff;border:0;border-radius:10px;font:inherit;font-weight:700;font-size:1.05rem;padding:.85rem 2rem;min-height:48px;cursor:pointer}
-button.go:hover{background:var(--ink2)}button.go[disabled]{background:#9ca3af;color:#fff;opacity:1;cursor:not-allowed}
+button.go:hover{background:var(--ink2)}#pf.locked input,#pf.locked select,#pf.locked textarea{background:#eceef2;color:#6b7280;cursor:not-allowed}#pf.locked label,#pf.locked .opts{opacity:.6;pointer-events:none}
+button.go[disabled]{background:#9ca3af;color:#fff;opacity:1;cursor:not-allowed}
 button.go.loading::after{content:'';display:inline-block;width:1em;height:1em;margin-left:.6em;vertical-align:-.15em;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:gspin .8s linear infinite}
 @keyframes gspin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){button.go.loading::after{animation-duration:2.5s}}
@@ -508,6 +509,7 @@ button.go.done-btn,button.go.done-btn:hover{background:#0a7a3a;color:#fff}button
       var tax=Math.round(tx*0.0825*100)/100,sum=rows.reduce(function(a,r){return a+r[1];},0);
       inv.innerHTML='<h4>Invoice '+n+'</h4>'+rows.map(function(r){return '<div class="r"><span>'+r[0]+'</span><span>'+money(r[1])+'</span></div>';}).join('')+'<div class="r sm"><span>Sales tax (8.25%)</span><span>'+money(tax)+'</span></div><div class="r tt"><span>Total due</span><span>'+money(sum+tax)+'</span></div>';inv.hidden=false;}
      var x=document.getElementById('done');
+     [].forEach.call(f.querySelectorAll('input,select,textarea'),function(el){el.disabled=true;});f.classList.add('locked');
      var fin=function(t){m.textContent='';b.type='button';b.disabled=false;b.classList.remove('loading');b.classList.add('done-btn');b.textContent=t;};
      var wired=false,wire=function(){if(wired)return;wired=true;b.addEventListener('click',function(){if(x.showModal&&!x.open)x.showModal();});};
      setTimeout(function(){if(x.open){fin('Invoice created');wire();}},10000);
