@@ -233,13 +233,15 @@ export default {
         num = cur.invoiceNumber || cur.number || cur.invoice_number || cur.displayId || num;
       }
       // Remember Mail in Kit orders so the scheduled check can send them once fully paid.
-      // Order number matches the one in the order email (CC- + customer's phone digits).
+      // Order number matches the one the page shows and emails: CC-<sequence>-<phone digits>.
+      const returnedNumber = num ? String(num) : orderNumber;
+      const fullOrderNumber = (/^CC-\d+$/.test(returnedNumber) ? returnedNumber : orderNumber) + '-' + digits;
       if (d.handoff === HANDOFF[0]) {
         try {
           const adds = Array.isArray(d.addons) ? d.addons.filter(a => ADDONS.includes(a)) : [];
           await env.ORDERS.put('order:' + inv.id, JSON.stringify({
             invoiceId: inv.id,
-            orderNumber: 'CC-' + digits,
+            orderNumber: fullOrderNumber,
             name: first + ' ' + last,
             email, phone: phoneFmt, address,
             packageName: order.packageName,
@@ -253,7 +255,7 @@ export default {
           }));
         } catch (e) { console.log('could not save order for paid check', e.message); }
       }
-      return json(req, { ok: true, orderNumber: num ? String(num) : orderNumber, invoiceId: inv.id, paymentUrl, subtotal: order.subtotal, total });
+      return json(req, { ok: true, orderNumber: returnedNumber, invoiceId: inv.id, paymentUrl, subtotal: order.subtotal, total });
     } catch (e) {
       console.log('order failed', e.message);
       return json(req, { error: 'invoice' }, 502);
