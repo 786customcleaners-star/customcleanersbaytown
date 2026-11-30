@@ -1,6 +1,15 @@
 // Cloudflare Worker: creates an Autobooks invoice for a wedding gown order and returns the pay link.
+// It also remembers each "Mail in Kit" order and, on a schedule (Cron Trigger, e.g. every 30 minutes),
+// checks that exact invoice in Autobooks. Fully paid -> emails the order to env.NOTIFY_TO once.
+// Partly paid -> emails the shop once to review. Store drop-off orders are never sent.
 // Secrets (set in Cloudflare, never in this file): AUTOBOOKS_CLIENT_ID, AUTOBOOKS_API_KEY
+// Bindings: ORDERS (KV namespace, already used for the order counter)
+// Variables (set in Cloudflare > Settings > Variables, not in this public file):
+//   NOTIFY_TO  = email that gets fully paid Mail in Kit orders
+//   SHOP_EMAIL = email that gets partial-payment review notices
 const API = 'https://app.autobooks.co/platform/v1';
+const SITE = 'https://customcleanersbaytown.com/';
+const KEEP_DAYS = 60;                       // stop checking unpaid orders after this many days
 const UA = 'CustomCleaners-GownOrders/1.0';
 const ORIGINS = ['https://customcleanersbaytown.com', 'https://www.customcleanersbaytown.com'];
 
@@ -71,7 +80,101 @@ export function buildOrder(d) {
   return { items, subtotal, packageName: pkg[0] };
 }
 
+// ---------- Paid-order notifications ----------
+
+const money = (cents) => '$' + (Number(cents || 0) / 100).toFixed(2);
+const toNum = (v) => (v == null || v === '' || isNaN(Number(v)) ? null : Number(v));
+
+// Autobooks field names for paid/balance aren't confirmed yet, so check the likely ones.
+// Amounts are treated as cents, the same unit this worker uses to create invoices.
+export function paymentState(inv, expectedTotal) {
+  const total = toNum(inv.total) ?? toNum(inv.amount) ?? expectedTotal;
+  const paid = toNum(inv.amountPaid) ?? toNum(inv.paidAmount) ?? toNum(inv.amount_paid) ?? toNum(inv.totalPaid);
+  const due = toNum(inv.amountDue) ?? toNum(inv.balanceDue) ?? toNum(inv.balance) ?? toNum(inv.amount_due) ?? toNum(inv.remainingBalance);
+  const status = String(inv.status || inv.state || '').toLowerCase();
+  let state = 'unpaid';
+  if (/partial/.test(status)) state = 'partial';
+  else if (/paid|complete|closed|settled/.test(status) && !/unpaid/.test(status)) state = 'paid';
+  if (due != null && total) state = due <= 0 ? 'paid' : (due < total ? 'partial' : 'unpaid');
+  else if (paid != null && total) state = paid >= total ? 'paid' : (paid > 0 ? 'partial' : 'unpaid');
+  const paidAmount = paid != null ? paid : (due != null && total != null ? total - due : (state === 'paid' ? total : null));
+  return { state, total, paid: paidAmount, due };
+}
+
+async function sendEmail(to, subject, fields) {
+  // FormSubmit (already used by the site). The first email to a new address sends an activation link instead.
+  const r = await fetch('https://formsubmit.co/ajax/' + to, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'Origin': SITE.slice(0, -1), 'Referer': SITE, 'User-Agent': UA },
+    body: JSON.stringify(Object.assign({ _subject: subject, _template: 'table', _captcha: 'false' }, fields)),
+  });
+  let data = null;
+  try { data = await r.json(); } catch (e) {}
+  const ok = r.ok && data && String(data.success) === 'true';
+  if (!ok) console.log('email not sent', to, r.status, JSON.stringify(data || {}).slice(0, 300));
+  return ok;
+}
+
+function orderFields(o, p) {
+  return {
+    'Order Number': o.orderNumber,
+    'Customer': o.name,
+    'Phone': o.phone,
+    'Email': o.email,
+    'Ship Kit To': o.address,
+    'Gown Handoff': 'Mail in Kit',
+    'Package': o.packageName,
+    'Declared Value': o.declared,
+    'Add-ons': o.addons || 'None',
+    'Notes': o.notes || '',
+    'Invoice Total': money(p.total),
+    'Amount Paid': p.paid != null ? money(p.paid) : 'Unknown',
+    'Balance Due': p.due != null ? money(p.due) : (p.state === 'paid' ? '$0.00' : 'Unknown'),
+    'Order Date': o.orderDate,
+    'Autobooks Invoice ID': o.invoiceId,
+  };
+}
+
+async function checkPaidOrders(env) {
+  if (!env.NOTIFY_TO || !env.SHOP_EMAIL) { console.log('NOTIFY_TO / SHOP_EMAIL not set; skipping paid check'); return; }
+  let token = null;
+  let cursor;
+  do {
+    const page = await env.ORDERS.list({ prefix: 'order:', cursor });
+    cursor = page.list_complete ? null : page.cursor;
+    for (const k of page.keys) {
+      let o;
+      try { o = JSON.parse(await env.ORDERS.get(k.name)); } catch (e) { continue; }
+      if (!o || o.status === 'sent') continue;
+      if (Date.now() - o.createdAt > KEEP_DAYS * 864e5) { await env.ORDERS.delete(k.name); continue; }
+      try {
+        if (!token) token = await getToken(env);
+        const inv = await api(env, token, 'GET', '/invoices/' + o.invoiceId);
+        if (!o.loggedFields) { console.log('invoice fields', Object.keys(inv || {}).join(','), 'status=', inv && inv.status); o.loggedFields = true; }
+        const p = paymentState(inv || {}, o.total);
+        if (p.state === 'paid') {
+          if (await sendEmail(env.NOTIFY_TO, 'PAID - Gown Order ' + o.orderNumber + ' - ' + o.name + ' - Mail in Kit', orderFields(o, p))) {
+            o.status = 'sent';
+            o.sentAt = new Date().toISOString();
+          }
+        } else if (p.state === 'partial' && !o.partialNotified) {
+          if (await sendEmail(env.SHOP_EMAIL, 'Partial payment - review Gown Order ' + o.orderNumber + ' - ' + o.name, orderFields(o, p))) {
+            o.partialNotified = true; // keep checking; it will still go to NOTIFY_TO once fully paid
+          }
+        }
+        await env.ORDERS.put(k.name, JSON.stringify(o));
+      } catch (e) {
+        console.log('check failed', o.orderNumber, e.message);
+      }
+    }
+  } while (cursor);
+}
+
 export default {
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(checkPaidOrders(env));
+  },
+
   async fetch(req, env) {
     if (new URL(req.url).pathname === '/track') {
       if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(req) });
@@ -129,7 +232,30 @@ export default {
         if (cur.total != null) total = cur.total;
         num = cur.invoiceNumber || cur.number || cur.invoice_number || cur.displayId || num;
       }
-      return json(req, { ok: true, orderNumber: num ? String(num) : orderNumber, invoiceId: inv.id, paymentUrl, subtotal: order.subtotal, total });
+      // Remember Mail in Kit orders so the scheduled check can send them once fully paid.
+      // Order number matches the one the page shows and emails: CC-<sequence>-<phone digits>.
+      const returnedNumber = num ? String(num) : orderNumber;
+      const fullOrderNumber = (/^CC-\d+$/.test(returnedNumber) ? returnedNumber : orderNumber) + '-' + digits;
+      if (d.handoff === HANDOFF[0]) {
+        try {
+          const adds = Array.isArray(d.addons) ? d.addons.filter(a => ADDONS.includes(a)) : [];
+          await env.ORDERS.put('order:' + inv.id, JSON.stringify({
+            invoiceId: inv.id,
+            orderNumber: fullOrderNumber,
+            name: first + ' ' + last,
+            email, phone: phoneFmt, address,
+            packageName: order.packageName,
+            declared: clean(d.declared, 40),
+            addons: adds.join(', '),
+            notes: clean(d.notes, 500),
+            total,
+            orderDate,
+            createdAt: Date.now(),
+            status: 'open',
+          }));
+        } catch (e) { console.log('could not save order for paid check', e.message); }
+      }
+      return json(req, { ok: true, orderNumber: returnedNumber, invoiceId: inv.id, paymentUrl, subtotal: order.subtotal, total });
     } catch (e) {
       console.log('order failed', e.message);
       return json(req, { error: 'invoice' }, 502);
