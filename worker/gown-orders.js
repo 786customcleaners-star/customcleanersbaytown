@@ -1,12 +1,13 @@
 // Cloudflare Worker: creates an Autobooks invoice for a wedding gown order and returns the pay link.
 // It also remembers each "Mail in Kit" order and, on a schedule (Cron Trigger, e.g. every 30 minutes),
-// checks that exact invoice in Autobooks. Fully paid -> emails the order to NOTIFY_TO once.
+// checks that exact invoice in Autobooks. Fully paid -> emails the order to env.NOTIFY_TO once.
 // Partly paid -> emails the shop once to review. Store drop-off orders are never sent.
 // Secrets (set in Cloudflare, never in this file): AUTOBOOKS_CLIENT_ID, AUTOBOOKS_API_KEY
 // Bindings: ORDERS (KV namespace, already used for the order counter)
+// Variables (set in Cloudflare > Settings > Variables, not in this public file):
+//   NOTIFY_TO  = email that gets fully paid Mail in Kit orders
+//   SHOP_EMAIL = email that gets partial-payment review notices
 const API = 'https://app.autobooks.co/platform/v1';
-const NOTIFY_TO = 'ashiqmomin@gmail.com';   // gets fully paid Mail in Kit orders
-const SHOP_EMAIL = 'eicctexas@gmail.com';   // gets partial-payment review notices
 const SITE = 'https://customcleanersbaytown.com/';
 const KEEP_DAYS = 60;                       // stop checking unpaid orders after this many days
 const UA = 'CustomCleaners-GownOrders/1.0';
@@ -135,6 +136,7 @@ function orderFields(o, p) {
 }
 
 async function checkPaidOrders(env) {
+  if (!env.NOTIFY_TO || !env.SHOP_EMAIL) { console.log('NOTIFY_TO / SHOP_EMAIL not set; skipping paid check'); return; }
   let token = null;
   let cursor;
   do {
@@ -151,12 +153,12 @@ async function checkPaidOrders(env) {
         if (!o.loggedFields) { console.log('invoice fields', Object.keys(inv || {}).join(','), 'status=', inv && inv.status); o.loggedFields = true; }
         const p = paymentState(inv || {}, o.total);
         if (p.state === 'paid') {
-          if (await sendEmail(NOTIFY_TO, 'PAID - Gown Order ' + o.orderNumber + ' - ' + o.name + ' - Mail in Kit', orderFields(o, p))) {
+          if (await sendEmail(env.NOTIFY_TO, 'PAID - Gown Order ' + o.orderNumber + ' - ' + o.name + ' - Mail in Kit', orderFields(o, p))) {
             o.status = 'sent';
             o.sentAt = new Date().toISOString();
           }
         } else if (p.state === 'partial' && !o.partialNotified) {
-          if (await sendEmail(SHOP_EMAIL, 'Partial payment - review Gown Order ' + o.orderNumber + ' - ' + o.name, orderFields(o, p))) {
+          if (await sendEmail(env.SHOP_EMAIL, 'Partial payment - review Gown Order ' + o.orderNumber + ' - ' + o.name, orderFields(o, p))) {
             o.partialNotified = true; // keep checking; it will still go to NOTIFY_TO once fully paid
           }
         }
