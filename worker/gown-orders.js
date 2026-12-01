@@ -132,8 +132,14 @@ async function sendEmail(env, to, subject, fields) {
   return ok;
 }
 
-function orderFields(o, p, showPayment) {
-  const f = {
+function orderFields(o, p, showPayment, env) {
+  const f = {};
+  // Paid email to NOTIFY_TO starts with the business name and account number (account # is a Cloudflare secret, not in this public file).
+  if (!showPayment) {
+    f['Business'] = 'Custom Cleaners Baytown';
+    if (env && env.BUSINESS_ACCOUNT) f['Account #'] = env.BUSINESS_ACCOUNT;
+  }
+  Object.assign(f, {
     'Order Number': o.orderNumber,
     'Customer': o.name,
     'Phone': o.phone,
@@ -147,7 +153,7 @@ function orderFields(o, p, showPayment) {
     'Invoice Total': money(p.total),
     'Order Date': o.orderDate,
     'Autobooks Invoice ID': o.invoiceId,
-  };
+  });
   // Amount paid / balance only go in the shop's partial-payment review email, not the paid email.
   if (showPayment) {
     f['Amount Paid'] = p.paid != null ? money(p.paid) : 'Unknown';
@@ -178,12 +184,12 @@ async function checkPaidOrders(env) {
         const isTest = env.TEST_MODE === 'true' && /\btest\b/i.test(o.notes || '');
         if (isTest && p.state === 'partial') p.state = 'paid';
         if (p.state === 'paid') {
-          if (await sendEmail(env, env.NOTIFY_TO, (isTest ? 'TEST - ' : '') + 'PAID - Gown Order ' + o.orderNumber + ' - ' + o.name + ' - Mail in Kit', orderFields(o, p, false))) {
+          if (await sendEmail(env, env.NOTIFY_TO, (isTest ? 'TEST - ' : '') + 'PAID - Gown Order ' + o.orderNumber + ' - ' + o.name + ' - Mail in Kit', orderFields(o, p, false, env))) {
             o.status = 'sent';
             o.sentAt = new Date().toISOString();
           }
         } else if (p.state === 'partial' && !o.partialNotified) {
-          if (await sendEmail(env, env.SHOP_EMAIL, 'Partial payment - review Gown Order ' + o.orderNumber + ' - ' + o.name, orderFields(o, p, true))) {
+          if (await sendEmail(env, env.SHOP_EMAIL, 'Partial payment - review Gown Order ' + o.orderNumber + ' - ' + o.name, orderFields(o, p, true, env))) {
             o.partialNotified = true; // keep checking; it will still go to NOTIFY_TO once fully paid
           }
         }
