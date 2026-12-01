@@ -101,8 +101,25 @@ export function paymentState(inv, expectedTotal) {
   return { state, total, paid: paidAmount, due };
 }
 
-async function sendEmail(to, subject, fields) {
-  // FormSubmit (already used by the site). The first email to a new address sends an activation link instead.
+async function sendEmail(env, to, subject, fields) {
+  // Preferred: the shop's Google Apps Script mailer (secrets MAILER_URL + MAILER_KEY). Sends from the shop Gmail.
+  if (env.MAILER_URL && env.MAILER_KEY) {
+    try {
+      const r = await fetch(env.MAILER_URL, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'application/json', 'User-Agent': UA },
+        body: JSON.stringify({ key: env.MAILER_KEY, to, subject, fields }),
+      });
+      const text = await r.text();
+      let data = null;
+      try { data = JSON.parse(text); } catch (e) {}
+      const ok = r.ok && data && data.ok === true;
+      if (!ok) console.log('email not sent (mailer)', r.status, (data ? JSON.stringify(data) : text).slice(0, 300));
+      return ok;
+    } catch (e) { console.log('email not sent (mailer)', e.message); return false; }
+  }
+  // Fallback: FormSubmit. Note: FormSubmit rate-limits requests from Cloudflare, so the mailer above is preferred.
   const r = await fetch('https://formsubmit.co/ajax/' + to, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'Origin': SITE.slice(0, -1), 'Referer': SITE, 'User-Agent': UA },
@@ -115,8 +132,14 @@ async function sendEmail(to, subject, fields) {
   return ok;
 }
 
-function orderFields(o, p) {
-  return {
+function orderFields(o, p, showPayment, env) {
+  const f = {};
+  // Paid email to NOTIFY_TO starts with the business name and account number (account # is a Cloudflare secret, not in this public file).
+  if (!showPayment) {
+    f['Business'] = 'Custom Cleaners Baytown';
+    if (env && env.BUSINESS_ACCOUNT) f['Account #'] = env.BUSINESS_ACCOUNT;
+  }
+  Object.assign(f, {
     'Order Number': o.orderNumber,
     'Customer': o.name,
     'Phone': o.phone,
@@ -127,12 +150,16 @@ function orderFields(o, p) {
     'Declared Value': o.declared,
     'Add-ons': o.addons || 'None',
     'Notes': o.notes || '',
-    'Invoice Total': money(p.total),
-    'Amount Paid': p.paid != null ? money(p.paid) : 'Unknown',
-    'Balance Due': p.due != null ? money(p.due) : (p.state === 'paid' ? '$0.00' : 'Unknown'),
     'Order Date': o.orderDate,
     'Autobooks Invoice ID': o.invoiceId,
-  };
+  });
+  // Prices (invoice total, amount paid, balance) only go in the shop's partial-payment review email, never the paid email.
+  if (showPayment) {
+    f['Invoice Total'] = money(p.total);
+    f['Amount Paid'] = p.paid != null ? money(p.paid) : 'Unknown';
+    f['Balance Due'] = p.due != null ? money(p.due) : (p.total != null && p.paid != null ? money(p.total - p.paid) : 'Unknown');
+  }
+  return f;
 }
 
 async function checkPaidOrders(env) {
@@ -152,13 +179,17 @@ async function checkPaidOrders(env) {
         const inv = await api(env, token, 'GET', '/invoices/' + o.invoiceId);
         if (!o.loggedFields) { console.log('invoice fields', Object.keys(inv || {}).join(','), 'status=', inv && inv.status); o.loggedFields = true; }
         const p = paymentState(inv || {}, o.total);
+        console.log('paid check', o.orderNumber, JSON.stringify(p));
+        // Test switch: with TEST_MODE = "true", a partial payment counts as full, but ONLY for orders whose Notes contain "TEST".
+        const isTest = env.TEST_MODE === 'true' && /\btest\b/i.test(o.notes || '');
+        if (isTest && p.state === 'partial') p.state = 'paid';
         if (p.state === 'paid') {
-          if (await sendEmail(env.NOTIFY_TO, 'PAID - Gown Order ' + o.orderNumber + ' - ' + o.name + ' - Mail in Kit', orderFields(o, p))) {
+          if (await sendEmail(env, env.NOTIFY_TO, (isTest ? 'TEST - ' : '') + 'PAID - Gown Order ' + o.orderNumber + ' - ' + o.name + ' - Mail in Kit', orderFields(o, p, false, env))) {
             o.status = 'sent';
             o.sentAt = new Date().toISOString();
           }
         } else if (p.state === 'partial' && !o.partialNotified) {
-          if (await sendEmail(env.SHOP_EMAIL, 'Partial payment - review Gown Order ' + o.orderNumber + ' - ' + o.name, orderFields(o, p))) {
+          if (await sendEmail(env, env.SHOP_EMAIL, 'Partial payment - review Gown Order ' + o.orderNumber + ' - ' + o.name, orderFields(o, p, true, env))) {
             o.partialNotified = true; // keep checking; it will still go to NOTIFY_TO once fully paid
           }
         }
@@ -229,7 +260,7 @@ export default {
         if (i === 0) await api(env, token, 'POST', '/invoices/' + inv.id + '/send', {}); // the pay link only exists once the invoice is sent
         const cur = await api(env, token, 'GET', '/invoices/' + inv.id);
         paymentUrl = cur.paymentUrl || null;
-        if (cur.total != null) total = cur.total;
+        if (cur.total != null) total = cur.total; else if (cur.amount != null) total = cur.amount; // Autobooks calls the invoice total "amount"
         num = cur.invoiceNumber || cur.number || cur.invoice_number || cur.displayId || num;
       }
       // Remember Mail in Kit orders so the scheduled check can send them once fully paid.
