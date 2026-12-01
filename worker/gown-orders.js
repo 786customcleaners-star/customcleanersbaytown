@@ -132,8 +132,8 @@ async function sendEmail(env, to, subject, fields) {
   return ok;
 }
 
-function orderFields(o, p) {
-  return {
+function orderFields(o, p, showPayment) {
+  const f = {
     'Order Number': o.orderNumber,
     'Customer': o.name,
     'Phone': o.phone,
@@ -145,11 +145,15 @@ function orderFields(o, p) {
     'Add-ons': o.addons || 'None',
     'Notes': o.notes || '',
     'Invoice Total': money(p.total),
-    'Amount Paid': p.paid != null ? money(p.paid) : 'Unknown',
-    'Balance Due': p.due != null ? money(p.due) : (p.state === 'paid' ? '$0.00' : 'Unknown'),
     'Order Date': o.orderDate,
     'Autobooks Invoice ID': o.invoiceId,
   };
+  // Amount paid / balance only go in the shop's partial-payment review email, not the paid email.
+  if (showPayment) {
+    f['Amount Paid'] = p.paid != null ? money(p.paid) : 'Unknown';
+    f['Balance Due'] = p.due != null ? money(p.due) : (p.total != null && p.paid != null ? money(p.total - p.paid) : 'Unknown');
+  }
+  return f;
 }
 
 async function checkPaidOrders(env) {
@@ -174,12 +178,12 @@ async function checkPaidOrders(env) {
         const isTest = env.TEST_MODE === 'true' && /\btest\b/i.test(o.notes || '');
         if (isTest && p.state === 'partial') p.state = 'paid';
         if (p.state === 'paid') {
-          if (await sendEmail(env, env.NOTIFY_TO, (isTest ? 'TEST - ' : '') + 'PAID - Gown Order ' + o.orderNumber + ' - ' + o.name + ' - Mail in Kit', orderFields(o, p))) {
+          if (await sendEmail(env, env.NOTIFY_TO, (isTest ? 'TEST - ' : '') + 'PAID - Gown Order ' + o.orderNumber + ' - ' + o.name + ' - Mail in Kit', orderFields(o, p, false))) {
             o.status = 'sent';
             o.sentAt = new Date().toISOString();
           }
         } else if (p.state === 'partial' && !o.partialNotified) {
-          if (await sendEmail(env, env.SHOP_EMAIL, 'Partial payment - review Gown Order ' + o.orderNumber + ' - ' + o.name, orderFields(o, p))) {
+          if (await sendEmail(env, env.SHOP_EMAIL, 'Partial payment - review Gown Order ' + o.orderNumber + ' - ' + o.name, orderFields(o, p, true))) {
             o.partialNotified = true; // keep checking; it will still go to NOTIFY_TO once fully paid
           }
         }
