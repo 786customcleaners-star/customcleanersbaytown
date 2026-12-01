@@ -150,12 +150,12 @@ function orderFields(o, p, showPayment, env) {
     'Declared Value': o.declared,
     'Add-ons': o.addons || 'None',
     'Notes': o.notes || '',
-    'Invoice Total': money(p.total),
     'Order Date': o.orderDate,
     'Autobooks Invoice ID': o.invoiceId,
   });
-  // Amount paid / balance only go in the shop's partial-payment review email, not the paid email.
+  // Prices (invoice total, amount paid, balance) only go in the shop's partial-payment review email, never the paid email.
   if (showPayment) {
+    f['Invoice Total'] = money(p.total);
     f['Amount Paid'] = p.paid != null ? money(p.paid) : 'Unknown';
     f['Balance Due'] = p.due != null ? money(p.due) : (p.total != null && p.paid != null ? money(p.total - p.paid) : 'Unknown');
   }
