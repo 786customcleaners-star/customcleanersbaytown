@@ -271,6 +271,7 @@ a.alt2{background:transparent;color:#fff;border:2px solid #fff}
 .perfect{background:#f6f4f1;border-left:4px solid #7a0a12;padding:.6rem .8rem;border-radius:4px;margin:0 0 1rem;font-size:.98rem}
 .kf{list-style:none;margin:0 0 1rem;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.4rem 1.2rem}.kf li:before{content:"\2713\00a0";color:#2f7d3b;font-weight:700}
 .kprice{font-family:var(--serif);font-size:2.6rem;color:#5c0a10;margin:.2rem 0 .6rem;line-height:1}.kprice:before{content:"$";font-size:1.3rem;vertical-align:top;margin-right:.1rem}
+.kpbox{margin:.2rem 0 .6rem}.kpbox .kprice{margin:0}.kretail{display:block;color:#8a8a8a;text-decoration:line-through;font-size:.95rem;margin:0 0 .15rem}.kprow{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}.ksave{background:#e6f2e8;color:#2f7d3b;font-weight:700;font-size:.9rem;padding:.35rem .8rem;border-radius:999px}
 .kact{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin:0 0 .8rem}.korder{width:auto!important;margin:0!important;background:#2f7d3b!important;padding:.8rem 1.6rem!important;text-transform:uppercase;letter-spacing:.03em}.korder:hover{background:#25652f!important}
 .kship{color:#2f7d3b;font-size:.92rem}.kalt{font-size:.95rem;color:#5a6080;margin:0}.kalt a{color:#7a0a12;font-weight:700}
 @media(max-width:700px){.kp{grid-template-columns:1fr;padding:1.1rem}.kimg{border-right:0;padding:0}.kimg img{max-width:240px}}
@@ -387,7 +388,7 @@ button.go.done-btn,button.go.done-btn:hover{background:#0a7a3a;color:#fff}button
     <p class="hstep" style="text-align:center">Our recommendation</p>
     <p class="hrt" id="hrt"></p>
     <div class="hcard"><span class="kbadge" id="hbadge"></span><div class="hcimg"><img id="himg" alt="" width="300" height="400"></div>
-     <div class="hcinfo"><h3 id="hname"></h3><p class="perfect" id="hperf"></p><ul class="kf" id="hfeat"></ul><p class="kprice" id="hprice"></p>
+     <div class="hcinfo"><h3 id="hname"></h3><p class="perfect" id="hperf"></p><ul class="kf" id="hfeat"></ul><div class="kpbox"><span class="kretail" id="hretail"></span><div class="kprow"><p class="kprice" id="hprice"></p><span class="ksave">You Save $100</span></div></div>
       <p class="kact"><button type="button" class="pickbtn korder" id="hgo">Customize &amp; Order</button> <span class="kship">&#128666; Free shipping included</span></p></div></div>
     <p class="kalt"><button type="button" class="hback" id="hrestart">Start over</button> &nbsp; Looking for something else? <a href="#" id="hchild">Flower Girl / Christening Kit</a></p>
    </div>
@@ -401,7 +402,7 @@ button.go.done-btn,button.go.done-btn:hover{background:#0a7a3a;color:#fff}button
     <span class="kbadge">Most popular</span><h3>Traditional Kit</h3>
     <p class="perfect"><b>Perfect for:</b> Gowns less than 20 years old and originally purchased for under $2,000.</p>
     <ul class="kf"><li>Cleaning and preservation</li><li>$2,000 insured value included</li><li>100 Year Certificate of Guarantee</li><li>Prepaid shipping included</li></ul>
-    <p class="kprice">360</p>
+    <div class="kpbox"><span class="kretail">Retail: $460.00</span><div class="kprow"><p class="kprice">360</p><span class="ksave">You Save $100</span></div></div>
     <p class="kact"><button type="button" class="pickbtn korder" data-pkg="Traditional">Customize &amp; Order</button> <span class="kship">&#128666; Free shipping included</span></p>
     <p class="kalt">Did your dress cost more than $2,000? <a href="#" class="kjump" data-to="1">See the Celebrity Kit &rarr;</a></p>
    </div>
@@ -412,7 +413,7 @@ button.go.done-btn,button.go.done-btn:hover{background:#0a7a3a;color:#fff}button
     <h3>Celebrity Kit</h3>
     <p class="perfect"><b>Perfect for:</b> Higher-value and designer gowns.</p>
     <ul class="kf"><li>Premium cleaning and preservation</li><li>$3,000 insured value included</li><li>100 Year Certificate of Guarantee</li><li>Prepaid shipping included</li></ul>
-    <p class="kprice">435</p>
+    <div class="kpbox"><span class="kretail">Retail: $535.00</span><div class="kprow"><p class="kprice">435</p><span class="ksave">You Save $100</span></div></div>
     <p class="kact"><button type="button" class="pickbtn korder" data-pkg="Celebrity">Customize &amp; Order</button> <span class="kship">&#128666; Free shipping included</span></p>
     <p class="kalt">Gown under $2,000? <a href="#" class="kjump" data-to="0">See the Traditional Kit &rarr;</a></p>
    </div>
@@ -423,7 +424,7 @@ button.go.done-btn,button.go.done-btn:hover{background:#0a7a3a;color:#fff}button
     <h3>Clean-Only Kit</h3>
     <p class="perfect"><b>Perfect for:</b> Gowns you want cleaned and returned ready to wear.</p>
     <ul class="kf"><li>Professional gown cleaning</li><li>Ready in 2&ndash;3 weeks</li><li>Prepaid shipping included</li></ul>
-    <p class="kprice">260</p>
+    <div class="kpbox"><span class="kretail">Retail: $360.00</span><div class="kprow"><p class="kprice">260</p><span class="ksave">You Save $100</span></div></div>
     <p class="kact"><button type="button" class="pickbtn korder" data-pkg="Clean Only - $260">Customize &amp; Order</button> <span class="kship">&#128666; Free shipping included</span></p>
     <p class="kalt">Want it preserved too? <a href="#" class="kjump" data-to="0">See the Traditional Kit &rarr;</a></p>
    </div>
@@ -434,7 +435,7 @@ button.go.done-btn,button.go.done-btn:hover{background:#0a7a3a;color:#fff}button
     <h3>Restoration Kit</h3>
     <p class="perfect"><b>Perfect for:</b> Gowns 20 years or older, or with yellowing.</p>
     <ul class="kf"><li>Cleaning, restoration and preservation</li><li>$2,000 insured value included</li><li>100 Year Certificate of Guarantee</li></ul>
-    <p class="kprice">460</p>
+    <div class="kpbox"><span class="kretail">Retail: $560.00</span><div class="kprow"><p class="kprice">460</p><span class="ksave">You Save $100</span></div></div>
     <p class="kact"><button type="button" class="pickbtn korder" data-pkg="Restoration">Customize &amp; Order</button> <span class="kship">&#128666; Free shipping included</span></p>
     <p class="kalt">Gown less than 20 years old? <a href="#" class="kjump" data-to="0">See the Traditional Kit &rarr;</a></p>
    </div>
@@ -445,7 +446,7 @@ button.go.done-btn,button.go.done-btn:hover{background:#0a7a3a;color:#fff}button
     <h3>Flower Girl / Christening Kit</h3>
     <p class="perfect"><b>Perfect for:</b> Children's gowns.</p>
     <ul class="kf"><li>Cleaning and preservation</li><li>$2,000 insured value included</li><li>100 Year Certificate of Guarantee</li></ul>
-    <p class="kprice">175</p>
+    <div class="kpbox"><span class="kretail">Retail: $275.00</span><div class="kprow"><p class="kprice">175</p><span class="ksave">You Save $100</span></div></div>
     <p class="kact"><button type="button" class="pickbtn korder" data-pkg="Flower Girl">Customize &amp; Order</button> <span class="kship">&#128666; Free shipping included</span></p>
     <p class="kalt">Looking for a bridal gown? <a href="#" class="kjump" data-to="0">See the Traditional Kit &rarr;</a></p>
    </div>
@@ -634,7 +635,7 @@ button.go.done-btn,button.go.done-btn:hover{background:#0a7a3a;color:#fff}button
   document.getElementById('hqt').textContent=q.t;document.getElementById('hwhy').textContent=q.w;document.getElementById('hback').style.visibility=hs?'visible':'hidden';
   var o=document.getElementById('hopts');o.innerHTML='';q.o.forEach(function(x){var b=document.createElement('button');b.type='button';b.className='hopt';b.setAttribute('data-v',x[0]);b.innerHTML='<span class="hico">'+ICON[x[3]]+'</span><b></b><span></span>';b.children[1].textContent=x[1];b.children[2].textContent=x[2];b.addEventListener('click',function(){hpick(x[0]);});o.appendChild(b);});}
  function hshow(k){hsel=k;var r=H[k];hqe.hidden=true;hre.hidden=false;document.getElementById('hstep').textContent='';document.getElementById('hfill').style.width='100%';document.getElementById('hrt').textContent=r.t;document.getElementById('hbadge').textContent=r.badge;var im=document.getElementById('himg');im.src='/img/'+r.img;im.className=r.img==='kit-front.jpg'?'nb':'';im.alt=r.n;document.getElementById('hname').textContent=r.n;document.getElementById('hperf').textContent=r.perf;
-  var u=document.getElementById('hfeat');u.innerHTML='';r.f.forEach(function(x){var l=document.createElement('li');l.textContent=x;u.appendChild(l);});document.getElementById('hprice').textContent=r.price;}
+  var u=document.getElementById('hfeat');u.innerHTML='';r.f.forEach(function(x){var l=document.createElement('li');l.textContent=x;u.appendChild(l);});document.getElementById('hprice').textContent=r.price;document.getElementById('hretail').textContent='Retail: $'+(parseInt(r.price,10)+100)+'.00';}
  function hpick(v){ha[hs]=v;if(hs===0&&v==='old'){hshow('Restoration');return;}if(hs<2){hs++;hstep();return;}
   if(v==='wear')hshow('Clean');else hshow(ha[1]==='high'?'Celebrity':'Traditional');}
  document.getElementById('hopen').addEventListener('click',function(){var o=hb.hidden;hb.hidden=!o;this.setAttribute('aria-expanded',o);if(o){hs=0;ha=[];hstep();}});
