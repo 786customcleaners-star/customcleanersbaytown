@@ -2,7 +2,7 @@
 (function(){
   var HOURS={0:null,1:[390,1140],2:[390,1140],3:[390,1140],4:[390,1140],5:[390,1140],6:[480,1020]}; /* minutes from midnight; Sun closed */
   /* Special days, format 'YYYY-MM-DD'. null = closed all day, [open,close] = special hours in minutes. */
-  var OVERRIDES={'2026-11-26':null,'2026-11-27':[480,1020],'2026-11-28':[480,1020]};
+  var OVERRIDES={'2026-11-26':null,'2026-11-27':[480,1020],'2026-11-28':[480,1020],'2026-12-24':[390,1020],'2026-12-26':null,'2026-12-31':[390,1020]};
   var DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
   function fmt(m){var h=Math.floor(m/60),mi=m%60,ap=h>=12?'pm':'am';h=h%12||12;return h+(mi?':'+('0'+mi).slice(-2):':00')+ap;}
   function now(){
