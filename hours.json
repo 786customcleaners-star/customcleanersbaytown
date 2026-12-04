@@ -1,0 +1,11 @@
+{
+  "_help": "Edit these hours, then run: python3 tools/sync_hours.py   It rewrites the website everywhere hours appear. Times are 24-hour HH:MM. Use null for closed. Both stores use the same hours.",
+  "weekdays": ["06:30", "19:00"],
+  "saturday": ["08:00", "17:00"],
+  "sunday": null,
+  "special": {
+    "2026-11-26": null,
+    "2026-11-27": ["08:00", "17:00"],
+    "2026-11-28": ["08:00", "17:00"]
+  }
+}
