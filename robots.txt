@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://customcleanersbaytown.com/sitemap.xml
+
+Disallow: /social/
