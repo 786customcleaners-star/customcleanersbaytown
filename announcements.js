@@ -26,6 +26,24 @@ var MESSAGES = [
     link: "#locations",
     start: "2026-11-24",
     end: "2026-11-28"
+  },
+  {
+    id: "christmas-2026",
+    type: "hours",
+    title: "Christmas hours:",
+    text: "Thursday, Dec 24: 6:30am to 5pm. Closed Friday, Dec 25 and Saturday, Dec 26.",
+    link: "#locations",
+    start: "2026-12-14",
+    end: "2026-12-26"
+  },
+  {
+    id: "new-year-2027",
+    type: "hours",
+    title: "New Year's hours:",
+    text: "Thursday, Dec 31: 6:30am to 5pm. Closed Friday, Jan 1. Saturday, Jan 2: 8am to 5pm.",
+    link: "#locations",
+    start: "2026-12-27",
+    end: "2027-01-02"
   }
 ];
 
