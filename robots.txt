@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /social/
 
 Sitemap: https://customcleanersbaytown.com/sitemap.xml
-
-Disallow: /social/
