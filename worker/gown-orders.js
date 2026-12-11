@@ -46,6 +46,29 @@ function json(req, obj, status) {
 }
 const clean = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, n);
 
+// ---------- Spam shield for the Notes field ----------
+export const NOTES_MAX_WORDS = 40, NOTES_MAX_CHARS = 300;
+const SPAM_RE = /(https?:|www\.|@|\b[a-z0-9-]{2,}\.(com|net|org|io|co|biz|info|ru|xyz|shop|online|site|app|ai|us|dev|top|club)\b|\b(seo|backlinks?|web ?design|marketing|leads?|traffic|guarantee[sd]?|click here|unsubscribe|crypto|bitcoin|casino|loan|investment|free trial|discount code|promotion|promote|outreach|sales team|booking|rank(ing)? (higher|first)|google ranking)\b)/i;
+export function notesProblem(n) {
+  const t = String(n == null ? '' : n).trim();
+  if (!t) return null;
+  if (t.length > NOTES_MAX_CHARS || t.split(/\s+/).length > NOTES_MAX_WORDS) return 'notes too long';
+  if (SPAM_RE.test(t)) return 'notes not allowed';
+  return null;
+}
+async function turnstileOk(env, token, ip) {
+  if (!env.TURNSTILE_SECRET) return true; // not configured yet: do not block orders
+  if (!token) return false;
+  try {
+    const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      body: new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: String(token).slice(0, 2048), remoteip: ip || '' }),
+    });
+    const j = await r.json();
+    return j && j.success === true;
+  } catch (e) { console.log('turnstile error', e.message); return false; }
+}
+
 async function api(env, token, method, path, body) {
   const r = await fetch(API + path, {
     method,
@@ -233,6 +256,9 @@ export default {
     let d;
     try { d = await req.json(); } catch (e) { return json(req, { error: 'json' }, 400); }
     if (d.website) return json(req, { error: 'spam' }, 400); // honeypot
+    const np = notesProblem(d.notes);
+    if (np) return json(req, { error: np }, 400);
+    if (!(await turnstileOk(env, d.turnstile, req.headers.get('CF-Connecting-IP')))) return json(req, { error: 'verification' }, 400);
     const first = clean(d.first, 50), last = clean(d.last, 50), email = clean(d.email, 120), phone = clean(d.phone, 30);
     if (!first || !last || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !phone) return json(req, { error: 'missing details' }, 400);
     if (!HANDOFF.includes(d.handoff)) return json(req, { error: 'handoff' }, 400);
@@ -278,7 +304,7 @@ export default {
             packageName: order.packageName,
             declared: clean(d.declared, 40),
             addons: adds.join(', '),
-            notes: clean(d.notes, 500),
+            notes: clean(d.notes, NOTES_MAX_CHARS),
             total,
             orderDate,
             createdAt: Date.now(),
@@ -286,7 +312,15 @@ export default {
           }));
         } catch (e) { console.log('could not save order for paid check', e.message); }
       }
-      return json(req, { ok: true, orderNumber: returnedNumber, invoiceId: inv.id, paymentUrl, subtotal: order.subtotal, total });
+      // Order-received email to the shop (replaces the old FormSubmit email, so the shop address is no longer in the page).
+      const sentOk = await sendEmail(env, env.SHOP_EMAIL || env.NOTIFY_TO, 'Gown Order ' + fullOrderNumber + ' - ' + first + ' ' + last, {
+        'Order Number': fullOrderNumber, 'First Name': first, 'Last Name': last, 'Email': email, 'Phone': phoneFmt,
+        'Gown Handoff': d.handoff === HANDOFF[0] ? 'Mail in Kit' : 'Store Drop-off Kit',
+        'Package': order.packageName, 'Declared Value': clean(d.declared, 40),
+        'Add-ons': (Array.isArray(d.addons) ? d.addons.filter(a => ADDONS.includes(a)).join(', ') : '') || 'None',
+        'Address': address, 'Notes': clean(d.notes, NOTES_MAX_CHARS), 'Invoice Created': 'Yes. Invoice ' + inv.id + (paymentUrl ? '' : ' (pay link pending)'),
+      });
+      return json(req, { ok: true, emailed: sentOk, orderNumber: returnedNumber, invoiceId: inv.id, paymentUrl, subtotal: order.subtotal, total });
     } catch (e) {
       console.log('order failed', e.message);
       return json(req, { error: 'invoice' }, 502);
