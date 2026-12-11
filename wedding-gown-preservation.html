@@ -549,8 +549,10 @@ button.go.done-btn,button.go.done-btn:hover{background:#0a7a3a;color:#fff}button
    <label class="opt"><input type="checkbox" name="Add-ons" data-p="50" value="Detachable skirt (+$50)"><span>Detachable skirt (+$50)</span></label>
   </fieldset>
   <fieldset class="span2"><legend><label for="nt" class="l" style="margin:0">Anything we should know? (stains, age of gown, event date)</label></legend>
-   <textarea id="nt" name="Notes" rows="2"></textarea>
+   <textarea id="nt" name="Notes" rows="2" maxlength="300"></textarea>
+   <p class="note" id="ntc" style="margin:.3em 0 0">Short notes only (up to 40 words). No web links, please.</p>
   </fieldset>
+  <div class="cf-turnstile" data-sitekey="0x4AAAAAAGq0l1-iHdRFkiqI" data-theme="light" style="margin:.6em 0"></div>
   <p class="tot">Order total: <b id="tot">$0</b> <span class="note">(before sales tax)</span></p>
   <label class="opt"><input type="checkbox" name="Release Agreement" value="Agreed" id="agree" required><span>I have read and agree to the <a href="/wedding-gown-release" target="_blank" rel="noopener">wedding gown release agreement</a>. <span class="req">*</span></span></label>
   <button class="go" type="submit">Place Order</button>
@@ -643,6 +645,10 @@ button.go.done-btn,button.go.done-btn:hover{background:#0a7a3a;color:#fff}button
  document.getElementById('hrestart').addEventListener('click',function(){hs=0;ha=[];hstep();});
  document.getElementById('hchild').addEventListener('click',function(e){e.preventDefault();hshow('Child');});
  document.getElementById('hgo').addEventListener('click',function(){pick(H[hsel].i);document.querySelector('.ktabs').scrollIntoView({behavior:'smooth'});});
+ var nt=document.getElementById('nt'),ntc=document.getElementById('ntc'),BAD=/(https?:|www\.|@|\b[a-z0-9-]{2,}\.(com|net|org|io|co|biz|info|ru|xyz|shop|online|site|app|ai|us|dev|top|club)\b|\b(seo|backlinks?|web ?design|marketing|leads?|traffic|guarantee[sd]?|click here|unsubscribe|crypto|bitcoin|casino|loan|investment|free trial|promote|promotion|outreach)\b)/i;
+ function nwords(){var t=nt.value.trim();return t?t.split(/\s+/).length:0;}
+ function ncheck(){var w=nwords(),bad=BAD.test(nt.value),long=w>40;nt.setCustomValidity(long?'Please keep notes to 40 words or fewer.':(bad?'Please remove web links and sales wording from the notes.':''));ntc.textContent=bad?'Please remove web links and sales wording.':(w+' of 40 words'+(long?' - too long':''));ntc.style.color=(bad||long)?'#c62828':'';}
+ nt.addEventListener('input',ncheck);
  var SHIP=0,WORKER='https://custom-cleaners-orders.eicctexas.workers.dev';
  function total(){var t=0;f.querySelectorAll('#pkg,#dv').forEach(function(s){t+=+s.options[s.selectedIndex].getAttribute('data-p')||0;});f.querySelectorAll('input[name="Add-ons"]:checked').forEach(function(c){t+=+c.getAttribute('data-p');});return t?t+SHIP:0;}
  function show(){var pk=document.getElementById('pkg'),o=document.getElementById('dv').options[0];var b=/Celebrity/.test(pk.value)?3:2,dd=document.getElementById('dv').options;dd[0].text='Included with package ($'+b+',000)';for(var q=1;q<4;q++)dd[q].text='$'+(b+q)+',000 total (+$'+[0,50,100,150][q]+')';tot.textContent='$'+total();}
@@ -651,12 +657,12 @@ button.go.done-btn,button.go.done-btn:hover{background:#0a7a3a;color:#fff}button
  f.addEventListener('change',function(){show();need();});f.addEventListener('input',show);show();
  f.addEventListener('submit',function(e){
   e.preventDefault();
-  if(!f.checkValidity()){f.reportValidity();return;}
+  ncheck();if(!f.checkValidity()){f.reportValidity();return;}
   var d={},fd=new FormData(f);fd.forEach(function(v,k){d[k]=(k in d)?d[k]+', '+v:v;});
   var t=total();
   b.disabled=true;b.classList.add('loading');b.textContent='Creating invoice';m.className='';m.style.color='#c62828';m.style.fontWeight='700';m.textContent='Please wait ! Don\'t click back button.';
   var addons=[];f.querySelectorAll('input[name="Add-ons"]:checked').forEach(function(c){addons.push(c.value.replace(/ \(\+\$50\)$/,''));});
-  var order={first:d['First Name'],last:d['Last Name'],email:d['Email'],phone:d['Phone'],handoff:d['Gown Handoff'],package:d['Package'],declared:d['Declared Value'],addons:addons,notes:d['Notes']||'',street:d['Street Address']||'',street2:d['Street Address Line 2']||'',city:d['City']||'',state:d['State']||'',zip:d['Zip']||'',website:d['_honey']||''};
+  var order={first:d['First Name'],last:d['Last Name'],email:d['Email'],phone:d['Phone'],handoff:d['Gown Handoff'],package:d['Package'],declared:d['Declared Value'],addons:addons,notes:d['Notes']||'',street:d['Street Address']||'',street2:d['Street Address Line 2']||'',city:d['City']||'',state:d['State']||'',zip:d['Zip']||'',website:d['_honey']||'',turnstile:d['cf-turnstile-response']||''};
   fetch(WORKER,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(order)})
   .then(function(r){return r.ok?r.json().catch(function(){return null;}):null;},function(){return null;})
   .then(function(w){
@@ -671,8 +677,7 @@ button.go.done-btn,button.go.done-btn:hover{background:#0a7a3a;color:#fff}button
    d['Invoice Created']=w&&w.ok?('Yes. Invoice '+w.invoiceId+(link?'':' (pay link pending)')):'NO - create invoice manually';
    d._subject='Gown Order '+en+' - '+d['First Name']+' '+d['Last Name'];
    d._replyto=d['Email'];d._template='table';d._captcha='false';
-   return fetch('https://formsubmit.co/ajax/eicctexas@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)})
-   .then(function(r){return r.json();})
+   return Promise.resolve({success:!!(w&&w.ok)})
    .then(function(j){
     if(j&&(j.success===true||j.success==='true')){
      document.getElementById('on').textContent=n;document.getElementById('dt').textContent='$'+t;
@@ -705,5 +710,6 @@ button.go.done-btn,button.go.done-btn:hover{background:#0a7a3a;color:#fff}button
  d.addEventListener('click',function(e){if(e.target===d)d.close();});
  document.querySelectorAll('a[href="#track"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();op();});});})();
 </script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </body>
 </html>
