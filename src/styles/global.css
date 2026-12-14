@@ -4,6 +4,7 @@
    --line, --serif, --sans) are kept so older page sections pick up the new look. */
 @import '@fontsource-variable/fraunces';
 @import '@fontsource-variable/inter';
+@import './look-classic.css';
 
 :root{
   --ink:#0b1b6f; --ink-900:#060f45; --ink2:#2443c7; --ink-soft:#3a4b8c;
