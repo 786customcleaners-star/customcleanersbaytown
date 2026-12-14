@@ -50,11 +50,6 @@ const faqItems = faq.map((f) => ({ q: f.q, a: applyHours(f.a) }));
         <li><b>EcoSolv®</b><span>Gentle, eco-safe cleaning</span></li>
       </ul>
     </div>
-    <div class="hero-art" aria-hidden="true">
-      <img class="a1" src="/img/clothes-rail.webp" width="640" height="427" alt="" fetchpriority="high" />
-      <img class="a2" src="/img/white-shirt.webp" width="640" height="427" alt="" />
-      <img class="a3" src="/img/jackets.webp" width="640" height="427" alt="" />
-    </div>
   </div>
 </section>
 
@@ -368,7 +363,7 @@ const faqItems = faq.map((f) => ({ q: f.q, a: applyHours(f.a) }));
 .hero{position:relative;overflow:hidden;color:#dfe6ff;padding:clamp(3rem,7vw,5.5rem) 0 clamp(5rem,9vw,7rem);
   background:radial-gradient(900px 500px at 90% 10%,rgba(36,67,199,.6),transparent 60%),radial-gradient(700px 400px at 0% 100%,rgba(255,204,31,.12),transparent 60%),linear-gradient(140deg,var(--ink-900) 0%,var(--ink) 55%,#16299a 100%)}
 .hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(180deg,#000,transparent 85%);pointer-events:none}
-.hero-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,820px);gap:3rem;align-items:center}
 .hero h1{color:#fff;font-size:clamp(2.4rem,5.6vw,4.3rem);margin:0 0 1.2rem;letter-spacing:-.02em;line-height:1.04}
 .h1sub{display:block;font:700 clamp(1rem,1.8vw,1.2rem)/1.3 var(--sans);letter-spacing:.02em;color:var(--tag);margin-top:1rem}
 .hero-p{font-size:clamp(1.05rem,1.6vw,1.18rem);color:#cfd8ff;max-width:56ch;margin:0 0 1.8rem}
@@ -377,14 +372,7 @@ const faqItems = faq.map((f) => ({ q: f.q, a: applyHours(f.a) }));
 .trust li{display:flex;flex-direction:column;border-left:2px solid rgba(255,204,31,.6);padding-left:.8rem}
 .trust b{font-family:var(--serif);font-size:1.25rem;color:#fff;font-weight:600}
 .trust span{font-size:.82rem;color:#aab6e8}
-.hero-art{position:relative;height:500px}
-.hero-art img{position:absolute;object-fit:cover;border-radius:22px;box-shadow:var(--shadow-lg);border:4px solid rgba(255,255,255,.9)}
-.hero-art .a3{width:46%;height:86%;left:0;top:7%;object-position:center}
-.hero-art .a1{width:50%;height:47%;right:0;top:0}
-.hero-art .a2{width:50%;height:47%;right:0;bottom:0}
-@media (max-width:1000px){.hero-grid{grid-template-columns:1fr}.hero-art{height:380px;max-width:560px}.trust{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.hero-art{height:300px}.trust{gap:1rem 1.4rem}}
-
+@media (max-width:1000px){.hero-grid{grid-template-columns:1fr}@media (max-width:560px){
 /* Quick strip */
 .quick{position:relative;z-index:2;margin-top:-3.2rem}
 .quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:1rem;border:1px solid var(--line)}
