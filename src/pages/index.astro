@@ -438,7 +438,8 @@ const faqItems = faq.map((f) => ({ q: f.q, a: applyHours(f.a) }));
 /* Gown */
 .gown{background:linear-gradient(180deg,var(--blush),#fff)}
 .gown-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:4rem;align-items:center}
-.gown-img img{width:100%;max-height:560px;object-fit:cover;border-radius:200px 200px 24px 24px;box-shadow:var(--shadow-lg)}
+.gown-img{background:#fff;border-radius:24px;box-shadow:var(--shadow-lg);padding:1.2rem;text-align:center}
+.gown-img img{width:auto;max-width:100%;max-height:560px;height:auto;object-fit:contain;display:inline-block}
 .dealer{display:block;width:200px;height:auto;margin-bottom:1.2rem}
 .gcredit{background:#fff;border:1px dashed #e7a9bd;border-radius:14px;padding:.9rem 1.1rem;color:#7a1f45}
 @media (max-width:860px){.gown-grid{grid-template-columns:1fr;gap:2rem}.gown-img{max-width:360px}}
