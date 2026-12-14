@@ -512,6 +512,7 @@ button.go.done-btn,button.go.done-btn:hover{background:#0a7a3a;color:#fff}button
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>html:not(.gcm) .cmo{display:none!important}</style><script>(function(){var m=new Date().getMonth();if(m===0||m===5||m===10)document.documentElement.classList.add("gcm");})();</script>
 </head>
 <body>
 <header>
@@ -528,7 +529,7 @@ button.go.done-btn,button.go.done-btn:hover{background:#0a7a3a;color:#fff}button
 </div></nav>
 <main>
  <section class="hero2" style="position:relative">
-  <div class="starb mini herostar" role="img" aria-label="$25 cleaning credit at store"><b>$25</b><small>cleaning<br>credit<br>at store</small></div>
+  <div class="starb mini herostar cmo" role="img" aria-label="$25 cleaning credit at store"><b>$25</b><small>cleaning<br>credit<br>at store</small></div>
   <div class="hcol">
    <img class="dealer" src="/img/wgp-authorized-dealer.png" alt="Wedding Gown Preservation Co. Authorized Dealer" width="260" height="87">
    <h1>Keep Your Wedding Dress as Beautiful as the Day You Wore It</h1>
@@ -538,7 +539,7 @@ button.go.done-btn,button.go.done-btn:hover{background:#0a7a3a;color:#fff}button
     <li>We are a top rated Wedding Gown Preservation Co. authorized retailer</li>
     <li>Removes visible and invisible wedding day stains and yellowing</li>
     <li>Guaranteed not to yellow for at least 100 years</li>
-    <li>$25 in-store cleaning credit with your gown order</li>
+    <li class="cmo">$25 in-store cleaning credit with gown orders placed in January, June and November</li>
     <li>Track your dress every step of the way, with peace of mind included</li>
    </ul>
    <div class="hbtns"><a class="btn" href="#packages">Preserve my dress</a> <a class="btn alt2" href="#why">Why preserve?</a></div>
@@ -737,7 +738,7 @@ button.go.done-btn,button.go.done-btn:hover{background:#0a7a3a;color:#fff}button
   <button type="button" class="dclose" id="closedone" aria-label="Close">&times;</button>
   <h3>Order received. One more step: pay</h3>
   <p>Order number <b id="on"></b></p>
-  <p class="credit"><b>Your free $25 in-store cleaning credit</b> is available after payment posts. Mention your gown order # at the store.</p>
+  <p class="credit cmo"><b>Your free $25 in-store cleaning credit</b> is available after payment posts. Mention your gown order # at the store.</p>
   <div id="inv" class="inv" hidden></div>
   <p id="paymsg">Your total is <b id="dt"></b>. On the payment page, enter this exact amount and type your order number in the note.</p>
   <p><a class="btn" id="paybtn" href="https://app.autobooks.co/pay/evrest" target="_blank" rel="noopener">Pay securely now</a></p>

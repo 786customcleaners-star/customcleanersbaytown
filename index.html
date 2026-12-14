@@ -649,6 +649,7 @@ button,.btn,summary,nav a,.callbar a{touch-action:manipulation;-webkit-tap-highl
  ]
 }
 </script>
+<style>html:not(.gcm) .cmo{display:none!important}</style><script>(function(){var m=new Date().getMonth();if(m===0||m===5||m===10)document.documentElement.classList.add("gcm");})();</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -808,7 +809,7 @@ button,.btn,summary,nav a,.callbar a{touch-action:manipulation;-webkit-tap-highl
    <img class="dealer" src="/img/wgpc-dealer.webp" width="457" height="191" alt="WGPC authorized dealer" loading="lazy" onerror="this.style.display='none'">
    <h2>Wedding Gown Heirloom</h2>
    <p>Preserve the memories of your wedding day. Your gown is professionally cleaned and sealed in an airtight preservation box that protects it from mold, dust, and fading for years to come. It may even become a cherished heirloom to pass down to the next generation.</p>
-   <p class="gcredit"><strong>$25 in-store cleaning credit.</strong> Use Custom Cleaners for your wedding gown care and receive a $25 credit toward cleaning at our store.</p>
+   <p class="gcredit cmo"><strong>$25 in-store cleaning credit this month.</strong> Order your wedding gown preservation kit from Custom Cleaners in January, June or November and receive a $25 credit toward cleaning at our store.</p>
    <p style="margin-top:1.2rem"><a class="btn btn-ink" href="/wedding-gown-preservation.html">Order your gown preservation kit</a></p>
   </div>
  </div>
@@ -833,6 +834,13 @@ button,.btn,summary,nav a,.callbar a{touch-action:manipulation;-webkit-tap-highl
    <p><b>Regular dry clean items only.</b></p>
    <p>Both stores, through December 31, 2026. Show this coupon or say code WEB5 at drop-off.</p>
    <p class="cfine">One per household. Not valid with other offers or on alterations, wool or same-day service.</p>
+  </div>
+  <div class="coupon dec" id="jancoupon" data-start="2027-01-01" data-end="2027-01-31" hidden>
+   <span class="dtag">January special</span>
+   <strong>$10 off comforters and drapes</strong>
+   <p><b>Any comforter or drape order of $40 or more.</b></p>
+   <p>Both stores, through January 31, 2027. Show this coupon or say code WEB10 at drop-off.</p>
+   <p class="cfine">One per household. Not valid with other offers or on wool items, alterations or same-day service.</p>
   </div>
   </div>
  </div>
@@ -1063,6 +1071,6 @@ button,.btn,summary,nav a,.callbar a{touch-action:manipulation;-webkit-tap-highl
 </script>
 <script src="announcements.js" defer></script>
 <script src="/status.js" defer></script>
-<script>(function(){var c=document.getElementById("deccoupon");if(!c)return;var p=c.getAttribute("data-end").split("-"),e=new Date(+p[0],+p[1]-1,+p[2],23,59,59);if(new Date()>e)c.hidden=true;})();</script>
+<script>(function(){function d(v,h){var p=v.split("-");return new Date(+p[0],+p[1]-1,+p[2],h,h?59:0,h?59:0);}var n=new Date();document.querySelectorAll(".coupon[data-end]").forEach(function(c){var s=c.getAttribute("data-start");c.hidden=(s&&n<d(s,0))||n>d(c.getAttribute("data-end"),23);});})();</script>
 </body>
 </html>
