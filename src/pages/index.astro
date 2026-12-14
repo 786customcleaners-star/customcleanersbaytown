@@ -1,0 +1,481 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { stores, hoursRows, business, applyHours } from '../data/business';
+import { coupons } from '../data/coupons';
+import faq from '../data/faq.json';
+import head from '../fragments/_home/head.html?raw';
+
+const services = [
+  { img: '/img/suit-jackets.webp', w: 640, h: 427, alt: 'Suit jackets on hangers after dry cleaning', icon: 'i-leaf', title: 'Dry Cleaning', href: '/dry-cleaning.html', link: 'More about dry cleaning',
+    text: ['Every garment is dry cleaned with exceptional care. We use EcoSolv® dry cleaning fluid, an environmentally safe solution that is gentle on your clothing and on the environment.'] },
+  { img: '/img/white-shirt.webp', w: 640, h: 427, alt: 'Crisp white shirt', icon: 'i-shirt', title: 'Shirt Laundering', href: '/shirt-laundry.html', link: 'More about shirt laundry',
+    text: ['Our laundry service keeps your whites bright and your colors vibrant. We pre-treat every collar and cuff, remove all removable stains, and replace commonly broken buttons free of charge.', 'Starching for shirts and jeans is included at no additional cost, with light, medium, and heavy options available.'] },
+  { img: '/img/laundry-baskets.webp', w: 700, h: 467, alt: 'Folded laundry ready for pickup', icon: 'i-shirt', title: 'Wash and Fold', href: '/wash-and-fold.html', link: 'More about wash and fold',
+    text: ['Drop off your everyday laundry and pick it up washed, dried and neatly folded the next business day. Just $2 per pound with a $10 minimum, at both stores.'] },
+  { img: '/img/alterations.webp', w: 640, h: 427, alt: 'Clothing alterations', icon: 'i-scissors', title: 'Alterations', href: '/alterations.html', link: 'More about alterations',
+    text: ['Our expert seamstress handles all of your alteration needs. Most alterations are completed within 5 business days, and expedited service is available upon request.'] },
+  { img: '/img/jackets.webp', w: 640, h: 427, alt: 'Colorful jackets on hangers', icon: 'i-hanger', title: 'Leather and Suede', href: '/leather-suede-cleaning.html', link: 'More about leather and suede cleaning',
+    text: ['Like any garment, leather requires regular care and cleaning. Our expert leather cleaning brings aged, lusterless leather back to a fresh look and feel, and we restore dull leather and suede to like-new condition.', 'Most leather and suede items are cleaned within 7 business days. Get ready for cold weather now.'] },
+  { img: '/img/van-logo.webp?v=5', w: 640, h: 427, alt: 'Custom Cleaners delivery van', icon: 'i-school', title: 'Free Pickup and Delivery for School Districts', href: '/pickup-and-delivery.html', link: 'Request pickup and delivery',
+    text: ['We offer free pickup and delivery for school districts in the surrounding areas. Pickup and delivery is available to school districts only.'] },
+];
+const fabrics = [
+  { img: '/img/drapes.webp', alt: 'Clean drapes in a living room', icon: 'i-home', title: 'Drapes and Curtains', href: '/comforter-curtain-cleaning.html', link: 'More about curtain and drape cleaning',
+    text: 'Springtime cleaning or holiday season cleaning, we are here to clean your drapes and curtains so your home can look its best.' },
+  { img: '/img/comforter.webp', alt: 'Fluffy white comforter on a bed', icon: 'i-bed', title: 'Comforters', href: '/comforter-curtain-cleaning.html', link: 'More about comforter cleaning',
+    text: 'Whether it is time for your kids to go away to college or you are getting ready for chilly weather, cleaning your comforter on a regular basis helps keep you and your family away from nasty germs. We can launder or dry clean your comforter based on your preference or its care label.' },
+  { img: '/img/linen-tablecloth.webp', alt: 'Pressed linen tablecloth', icon: 'i-layers', title: 'Linens', href: '', link: '',
+    text: 'Expecting guests? Bring us your linens, tablecloths, and napkins. We clean and press them for you, so you can spend your time on what you care about most: family and friends.' },
+];
+const jobs = ['Counter Person', 'Assembly, Bagging and Delivery', 'Jeans Presser', 'Dry Clean Presser', 'Dry Clean Pant Presser', 'Laundry Shirt Presser'];
+const faqItems = faq.map((f) => ({ q: f.q, a: applyHours(f.a) }));
+---
+<Layout headHtml={applyHours(head)} bodyClass="home">
+
+<section class="hero on-dark" id="home">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Family owned in Baytown since {business.since}</p>
+      <h1>Your Local Professional Cleaner<span class="h1sub">Dry Cleaning &amp; Laundry in Baytown, TX</span></h1>
+      <p class="hero-p">Custom Cleaners delivers expert dry cleaning and laundry service to Baytown, Texas, including shirt laundering, wedding gown preservation, leather cleaning, and alterations, all with careful attention to quality.</p>
+      <div class="cta">
+        <a class="btn btn-tag" href={business.portal} target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-user" /></svg>Customer Login</a>
+        <a class="btn btn-line" href={business.rewards} target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-gift" /></svg>Sign Up for Rewards</a>
+        <a class="btn btn-line" href="#locations"><svg class="ic" aria-hidden="true"><use href="#i-pin" /></svg>Find a Location</a>
+      </div>
+      <ul class="trust">
+        <li><b>Since 1996</b><span>Family owned</span></li>
+        <li><b>2 stores</b><span>Garth Rd &amp; Hwy 146</span></li>
+        <li><b>Same day</b><span>At Garth Rd, Mon–Fri</span></li>
+        <li><b>EcoSolv®</b><span>Gentle, eco-safe cleaning</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="wrap about">
+    <div>
+      <p class="eyebrow">Welcome</p>
+      <h2>Quality service for every customer, every time</h2>
+      <p>Custom Cleaners is a family owned business, established in January 1996 with a simple mission: to provide every customer with quality service.</p>
+      <p>Over the years, we have grown into one of the most trusted cleaners in Baytown, Texas. Our success is reflected in the kind words and referrals we receive from our valued, loyal customers.</p>
+      <p>We invite you to experience our friendly service and quality cleaning firsthand, and to make us your cleaner. Our goal is to put a smile on your face and give you confidence in how you look, because we truly value our customers.</p>
+    </div>
+    <div class="gallery">
+      <figure class="g1"><img src="/img/suit-jackets.webp" width="640" height="427" alt="Suit jackets on hangers after dry cleaning" loading="lazy" /><figcaption>Dry Cleaning</figcaption></figure>
+      <figure><img src="/img/shirts-stack.webp" width="480" height="320" alt="Stack of freshly laundered shirts" loading="lazy" /><figcaption>Laundry Shirts</figcaption></figure>
+      <figure><img src="/img/clothes-rail.webp" width="640" height="427" alt="Clothes on a hanging rail" loading="lazy" /><figcaption>Hanger Recycling</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tint" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">What we do</p>
+      <h2>Dry Cleaning &amp; Laundry Services in Baytown</h2>
+    </div>
+    <div class="sameday">
+      <img src="/img/same-day.webp" width="300" height="338" alt="Same Day calendar" loading="lazy" />
+      <div>
+        <h3>Same Day Service</h3>
+        <p>Same day dry cleaning and laundry is available upon request at Garth Rd.</p>
+        <p><strong>Garth Rd:</strong> Mon–Fri. In by 8:00 am, ready by 5:00 pm. Restrictions may apply. <span class="dim"><strong>Hwy 146:</strong> Not available.</span></p>
+      </div>
+    </div>
+    <div class="grid grid-3 svc">
+      {services.map((s) => (
+        <article class="svc-card">
+          <div class="ph"><img src={s.img} width={s.w} height={s.h} alt={s.alt} loading="lazy" /></div>
+          <div class="body">
+            <span class="chip"><svg class="ic" aria-hidden="true"><use href={`#${s.icon}`} /></svg></span>
+            <h3>{s.title}</h3>
+            {s.text.map((t) => <p>{t}</p>)}
+            <a class="arrow" href={s.href}>{s.link}</a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="section-head sub">
+      <h3 class="h-sub">Special Fabrics</h3>
+      <p>All special and delicate garments require tender care. An experienced dry cleaner can clean your garments with care and expertise. We handle a wide variety of special garments, so come in and ask us how we can help.</p>
+    </div>
+    <div class="grid grid-3 svc">
+      {fabrics.map((s) => (
+        <article class="svc-card">
+          <div class="ph"><img src={s.img} width="640" height="427" alt={s.alt} loading="lazy" /></div>
+          <div class="body">
+            <span class="chip"><svg class="ic" aria-hidden="true"><use href={`#${s.icon}`} /></svg></span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+            {s.href && <a class="arrow" href={s.href}>{s.link}</a>}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section gown" id="gown">
+  <div class="wrap gown-grid">
+    <div class="gown-img">
+      <img src="/img/gown-box-woman.webp" width="520" height="795" alt="Woman holding a wedding gown preservation box" loading="lazy" />
+    </div>
+    <div>
+      <img class="dealer" src="/img/wgpc-dealer.webp" width="457" height="191" alt="WGPC authorized dealer" loading="lazy" />
+      <p class="eyebrow">Wedding gown preservation</p>
+      <h2>Wedding Gown Heirloom</h2>
+      <p>Preserve the memories of your wedding day. Your gown is professionally cleaned and sealed in an airtight preservation box that protects it from mold, dust, and fading for years to come. It may even become a cherished heirloom to pass down to the next generation.</p>
+      <p class="gcredit cmo"><strong>$25 in-store cleaning credit this month.</strong> Order your wedding gown preservation kit from Custom Cleaners in January, June or November and receive a $25 credit toward cleaning at our store.</p>
+      <p><a class="btn btn-ink" href="/wedding-gown-preservation.html">Order your gown preservation kit</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="section specials on-dark" id="specials">
+  <div class="wrap specials-grid">
+    <div>
+      <p class="eyebrow">Save at both stores</p>
+      <h2>Specials</h2>
+      <p>Introducing our new rewards program. Join today using the button and receive monthly and seasonal discounts and specials by text and email.</p>
+      <p class="fine">*Prices and specials are subject to change. Additional charges may apply for certain fabrics, special finishing, and expedited service.</p>
+    </div>
+    <div class="cpns">
+      <div class="coupon reward">
+        <img src="/img/special-offers.webp" width="439" height="185" alt="Special offers" loading="lazy" />
+        <strong>Free $5.00 dry clean</strong>
+        <a class="btn btn-ink" href={business.rewards} target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-gift" /></svg>Join Our Rewards Program</a>
+      </div>
+      {coupons.map((c) => (
+        <div class="coupon dec" id={c.id} data-start={c.start} data-end={c.end} hidden={c.start ? true : undefined}>
+          <span class="dtag">{c.tag}</span>
+          <strong>{c.title}</strong>
+          <p><b>{c.bold}</b></p>
+          <p>{c.text}</p>
+          <p class="cfine">{c.fine}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="locations">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Two convenient stores</p>
+      <h2>Our Baytown Locations</h2>
+    </div>
+    <div class="grid grid-2">
+      {stores.map((s) => (
+        <article class="card loc">
+          <h3><svg class="ic" aria-hidden="true"><use href="#i-pin" /></svg>{s.name}</h3>
+          <address class="addr">{s.street}<br />{s.city}</address>
+          <p data-open-status class="ostat" aria-live="polite"></p>
+          <a class="tel" href={`tel:${s.tel}`}><svg class="ic" aria-hidden="true"><use href="#i-phone" /></svg>{s.phone}</a>
+          <table>
+            <caption class="sr">{s.name} hours</caption>
+            {hoursRows.map((r) => <tr><th scope="row">{r.day}</th><td>{r.time}</td></tr>)}
+          </table>
+          {s.note && <p class="note">✓ {s.note}</p>}
+          <div class="loc-cta">
+            <a class="btn btn-ink" href={s.map} target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-nav" /></svg>Get Directions</a>
+            <a class="btn btn-ghost" href={s.page}>{s.name} store page</a>
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="area">
+      <h3>Serving Baytown, Mont Belvieu, Highlands and Crosby</h3>
+      <p>Our two Baytown locations are convenient to <a href="/dry-cleaners-mont-belvieu-tx.html">Mont Belvieu</a>, <a href="/dry-cleaners-highlands-tx.html">Highlands</a>, and <a href="/dry-cleaners-crosby-tx.html">Crosby</a>, and we welcome customers from all of these communities. Explore our <a href="#services">dry cleaning and laundry services</a>, check <a href="#specials">current specials</a>, or read our <a href="#faq">frequently asked questions</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tint jobs" id="jobs">
+  <div class="wrap jobs-grid">
+    <div>
+      <p class="eyebrow">Careers</p>
+      <h2>Jobs</h2>
+      <p>We are looking for a smiling face with a great attitude toward customer service. If you are interested in an opportunity to work with us, send us your resume.</p>
+      <h3>Available dry cleaners job positions</h3>
+      <ul class="pills">{jobs.map((j) => <li>{j}</li>)}</ul>
+      <button type="button" class="btn btn-tag" id="applyBtn" aria-expanded="false" aria-controls="apply"><svg class="ic" aria-hidden="true"><use href="#i-briefcase" /></svg>Apply Online</button>
+    </div>
+    <img class="jobs-img" src="/img/laundry-baskets.webp" width="700" height="467" alt="Baskets of fresh laundry" loading="lazy" />
+  </div>
+  <div class="wrap apply" id="apply" hidden>
+    <div class="panel">
+      <button type="button" class="xbtn" id="applyClose" aria-label="Close application form">&times;</button>
+      <h3><svg class="ic" aria-hidden="true"><use href="#i-briefcase" /></svg>Apply online</h3>
+      <p>Fill out the form and your application goes straight to our hiring team. We will contact you if there is a good fit.</p>
+      <form id="jf" class="form" action="https://formsubmit.co/eicctexas@gmail.com" method="POST" novalidate>
+        <input type="hidden" name="_subject" value="Job Application - Custom Cleaners Baytown" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_captcha" value="false" />
+        <div class="hp" aria-hidden="true" style="display:none"><label>Leave this empty<input type="text" name="_honey" tabindex="-1" autocomplete="off" /></label></div>
+        <div class="f"><label for="jfn">First Name</label><input id="jfn" name="First Name" autocomplete="given-name" required /></div>
+        <div class="f"><label for="jln">Last Name</label><input id="jln" name="Last Name" autocomplete="family-name" required /></div>
+        <div class="f"><label for="jph">Phone</label><input id="jph" name="Phone" type="tel" autocomplete="tel" required /></div>
+        <div class="f"><label for="jem">Email</label><input id="jem" name="Email" type="email" autocomplete="email" required /></div>
+        <div class="f"><label for="jpo">Position</label>
+          <select id="jpo" name="Position" required>
+            <option value="">Choose a position</option>
+            {jobs.map((j) => <option>{j}</option>)}
+          </select></div>
+        <div class="f"><label for="jlo">Preferred location</label>
+          <select id="jlo" name="Preferred Location">
+            <option>Either location</option>
+            {stores.map((s) => <option>{s.name}</option>)}
+          </select></div>
+        <div class="f full"><label for="jav">Availability and earliest start date</label><input id="jav" name="Availability" /></div>
+        <div class="f full"><label for="jex">Work experience</label><textarea id="jex" name="Experience"></textarea></div>
+        <div class="f full"><label for="jno">Anything else you would like us to know</label><textarea id="jno" name="Notes"></textarea></div>
+        <div class="f full"><button class="btn btn-ink" type="submit"><svg class="ic" aria-hidden="true"><use href="#i-mail" /></svg>Submit application</button></div>
+        <p id="jmsg" class="fmsg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="section faq" id="faq">
+  <div class="wrap faq-grid">
+    <div class="faq-head">
+      <p class="eyebrow">Good to know</p>
+      <h2>Frequently Asked Questions</h2>
+      <p>Answers for customers in Baytown, Mont Belvieu, Highlands, and Crosby.</p>
+      <p>Still have a question? Call <a href={`tel:${stores[0].tel}`}>{stores[0].name}</a> or <a href={`tel:${stores[1].tel}`}>{stores[1].name}</a>.</p>
+    </div>
+    <div class="faqlist">
+      {faqItems.map((f) => <details><summary set:html={f.q} /><p set:html={f.a} /></details>)}
+    </div>
+  </div>
+</section>
+
+<section class="section contact on-dark" id="contact">
+  <div class="wrap contact-grid">
+    <div class="quick-contact">
+      <p class="eyebrow">We'd love to hear from you</p>
+      <h2>Contact Us</h2>
+      <p>We welcome your comments, suggestions, and appreciation. We appreciate your business and thank you for your comments.</p>
+      <h3>Call Us</h3>
+      {stores.map((s) => <a class="call" href={`tel:${s.tel}`}><svg class="ic" aria-hidden="true"><use href="#i-phone" /></svg>{s.name}: {s.phone}</a>)}
+    </div>
+    <div>
+      <p>Prefer to write to us? Send a message online.</p>
+      <button type="button" class="btn btn-tag" id="contactBtn" aria-expanded="false" aria-controls="cform"><svg class="ic" aria-hidden="true"><use href="#i-mail" /></svg>Email Us</button>
+      <div class="panel" id="cform" hidden>
+        <button type="button" class="xbtn" id="contactClose" aria-label="Close contact form">&times;</button>
+        <h3>Send us a message</h3>
+        <form id="cf" class="form" action="https://formsubmit.co/eicctexas@gmail.com" method="POST" novalidate>
+          <input type="hidden" name="_subject" value="Website Message - Custom Cleaners Baytown" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_captcha" value="false" />
+          <div class="hp" aria-hidden="true" style="display:none"><label>Leave this empty<input type="text" name="_honey" tabindex="-1" autocomplete="off" /></label></div>
+          <div class="f"><label for="fn">First Name</label><input id="fn" name="First Name" autocomplete="given-name" required /></div>
+          <div class="f"><label for="ln">Last Name</label><input id="ln" name="Last Name" autocomplete="family-name" required /></div>
+          <div class="f"><label for="ph">Phone</label><input id="ph" name="Phone" type="tel" autocomplete="tel" /></div>
+          <div class="f"><label for="em">Email</label><input id="em" name="Email" type="email" autocomplete="email" required /></div>
+          <div class="f full"><label for="ad">Address</label><input id="ad" name="Address" autocomplete="street-address" /></div>
+          <div class="f full"><label for="su">Subject</label><input id="su" name="Subject" /></div>
+          <div class="f full"><label for="no">Notes</label><textarea id="no" name="Notes"></textarea></div>
+          <div class="f full"><button class="btn btn-ink" type="submit"><svg class="ic" aria-hidden="true"><use href="#i-mail" /></svg>Send</button></div>
+          <p id="msg" class="fmsg" role="status" aria-live="polite"></p>
+          <p class="warn">Solicitation is not permitted, except for dry cleaning solutions.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<Fragment slot="scripts">
+<script is:inline>
+(function(){
+ function sendForm(form,out,subject,okMsg){
+  var d=new FormData(form),o={};
+  d.forEach(function(v,k){o[k]=v});
+  if(o._honey){out.textContent=okMsg;return}
+  o._subject=subject;o._replyto=o.Email;o._template='table';o._captcha='false';
+  out.textContent='Sending...';
+  fetch('https://formsubmit.co/ajax/eicctexas@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(o)})
+   .then(function(r){return r.json()})
+   .then(function(r){
+     if(r&&(r.success===true||r.success==='true')){out.textContent=okMsg;form.reset()}
+     else{out.textContent='We could not send this online'+(r&&r.message?' ('+r.message+')':'')+'. Please call (832) 323-3745 or (281) 783-6669.'}
+   })
+   .catch(function(){form.submit()});
+ }
+ var f=document.getElementById('cf'),msg=document.getElementById('msg');
+ f.addEventListener('submit',function(e){
+  e.preventDefault();
+  var d=new FormData(f);
+  if(!d.get('First Name')||!d.get('Last Name')||!d.get('Email')){msg.textContent='Please fill in your first name, last name, and email.';return}
+  sendForm(f,msg,'Website Message - '+(d.get('Subject')||'Contact Form')+' - '+d.get('First Name')+' '+d.get('Last Name'),'Thank you! Your message was sent. We will get back to you soon.');
+ });
+ var cb=document.getElementById('contactBtn'),cp=document.getElementById('cform'),cc=document.getElementById('contactClose');
+ function openContact(){cp.hidden=false;cb.setAttribute('aria-expanded','true');cp.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){document.getElementById('fn').focus({preventScroll:true})},450)}
+ function closeContact(){cp.hidden=true;cb.setAttribute('aria-expanded','false');cb.focus()}
+ cb.addEventListener('click',function(){if(cp.hidden){openContact()}else{closeContact()}});
+ cc.addEventListener('click',closeContact);
+ var jf=document.getElementById('jf'),jm=document.getElementById('jmsg');
+ jf.addEventListener('submit',function(e){
+  e.preventDefault();
+  var d=new FormData(jf);
+  if(!d.get('First Name')||!d.get('Last Name')||!d.get('Phone')||!d.get('Email')||!d.get('Position')){jm.textContent='Please fill in your name, phone, email, and the position you want.';return}
+  sendForm(jf,jm,'Job Application - '+d.get('Position')+' - '+d.get('First Name')+' '+d.get('Last Name'),'Thank you! Your application was sent. We will be in touch if there is a good fit.');
+ });
+ var ab=document.getElementById('applyBtn'),ap=document.getElementById('apply'),ac=document.getElementById('applyClose');
+ function openApply(){ap.hidden=false;ab.setAttribute('aria-expanded','true');ap.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(function(){document.getElementById('jfn').focus({preventScroll:true})},450)}
+ function closeApply(){ap.hidden=true;ab.setAttribute('aria-expanded','false');ab.focus()}
+ ab.addEventListener('click',function(){if(ap.hidden){openApply()}else{closeApply()}});
+ ac.addEventListener('click',closeApply);
+ if(location.hash==='#apply'){openApply()}
+ window.addEventListener('hashchange',function(){if(location.hash==='#apply'){openApply()}});
+})();
+</script>
+<script is:inline>(function(){function d(v,h){var p=v.split("-");return new Date(+p[0],+p[1]-1,+p[2],h,h?59:0,h?59:0);}var n=new Date();document.querySelectorAll(".coupon[data-end]").forEach(function(c){var s=c.getAttribute("data-start");c.hidden=(s&&n<d(s,0))||n>d(c.getAttribute("data-end"),23);});})();</script>
+</Fragment>
+</Layout>
+
+<style>
+/* Hero */
+.hero{position:relative;overflow:hidden;color:#dfe6ff;padding:clamp(3rem,7vw,5.5rem) 0 clamp(3.5rem,7vw,5.5rem);
+  background:radial-gradient(900px 500px at 90% 10%,rgba(36,67,199,.6),transparent 60%),radial-gradient(700px 400px at 0% 100%,rgba(255,204,31,.12),transparent 60%),linear-gradient(140deg,var(--ink-900) 0%,var(--ink) 55%,#16299a 100%)}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(180deg,#000,transparent 85%);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,820px);gap:3rem;align-items:center}
+.hero h1{color:#fff;font-size:clamp(2.4rem,5.6vw,4.3rem);margin:0 0 1.2rem;letter-spacing:-.02em;line-height:1.04}
+.h1sub{display:block;font:700 clamp(1rem,1.8vw,1.2rem)/1.3 var(--sans);letter-spacing:.02em;color:var(--tag);margin-top:1rem}
+.hero-p{font-size:clamp(1.05rem,1.6vw,1.18rem);color:#cfd8ff;max-width:56ch;margin:0 0 1.8rem}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem}
+.trust{list-style:none;padding:0;margin:2.6rem 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem;max-width:860px}
+.trust li{display:flex;flex-direction:column;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:.9rem 1rem}
+.trust b{font-family:var(--serif);font-size:1.25rem;color:#fff;font-weight:600}
+.trust span{font-size:.82rem;color:#aab6e8}
+@media (max-width:1000px){.trust{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.trust{gap:.8rem}}
+/* Quick strip */
+.quick{position:relative;z-index:2;margin-top:-3.4rem}
+.quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
+.q-card{display:flex;flex-direction:column;gap:.35rem;background:#fff;border:1px solid var(--line);border-radius:22px;padding:1.5rem 1.6rem;box-shadow:var(--shadow);border-top:4px solid var(--ink2)}
+.q-card strong{font-family:var(--serif);font-size:1.4rem;line-height:1.2}
+.q-card strong a{color:var(--ink);text-decoration:none}
+.q-addr{color:var(--muted);font-size:.95rem}
+.q-act{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:auto;padding-top:.8rem}
+.q-ic{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--sky);color:var(--ink2);margin-bottom:.4rem}
+.q-ic .ic{width:22px;height:22px}
+.q-promo{background:linear-gradient(145deg,#fff6cc,var(--tag));border-top-color:var(--tag-600)}
+.q-promo strong{color:var(--ink-900)}
+.q-promo .q-addr{color:#5b4a00}
+.q-promo .q-ic{background:#fff;color:#8a6500}
+@media (max-width:960px){.quick-grid{grid-template-columns:1fr}}
+
+/* About */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
+.about p{color:#2a3150}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.gallery figure{position:relative;margin:0;border-radius:18px;overflow:hidden;box-shadow:var(--shadow-sm);aspect-ratio:4/3}
+.gallery .g1{grid-column:1/-1;aspect-ratio:16/8}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block}
+.gallery figcaption{position:absolute;left:.8rem;bottom:.8rem;background:rgba(255,255,255,.92);color:var(--ink);font-weight:700;font-size:.82rem;padding:.3rem .7rem;border-radius:999px}
+@media (max-width:900px){.about{grid-template-columns:1fr}}
+
+/* Services */
+.sameday{display:flex;gap:1.6rem;align-items:center;background:linear-gradient(120deg,var(--ink),var(--ink2));color:#dfe6ff;border-radius:22px;padding:1.4rem 1.8rem;margin:0 0 2rem;box-shadow:var(--shadow)}
+.sameday img{width:96px;height:auto;border-radius:14px;background:#fff;padding:6px;flex:none}
+.sameday h3{color:var(--tag);font-size:1.5rem;margin:0 0 .3rem}
+.sameday p{margin:0 0 .2rem}
+.sameday strong{color:#fff}
+.sameday .dim{opacity:.8;margin-left:.6rem}
+@media (max-width:640px){.sameday{flex-direction:column;align-items:flex-start}.sameday .dim{display:block;margin:0}}
+.svc-card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow-sm);transition:transform .2s ease,box-shadow .2s ease}
+.svc-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.svc-card .ph{aspect-ratio:3/2;overflow:hidden;background:var(--steam)}
+.svc-card .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+.svc-card:hover .ph img{transform:scale(1.04)}
+.svc-card .body{position:relative;padding:2rem 1.5rem 1.5rem;display:flex;flex-direction:column;flex:1}
+.svc-card .body p{font-size:.98rem;color:#3a4262}
+.svc-card .arrow{margin-top:auto}
+.chip{position:absolute;top:-24px;left:1.4rem;width:48px;height:48px;border-radius:14px;background:var(--tag);color:var(--ink-900);display:grid;place-items:center;box-shadow:0 6px 16px -4px rgba(240,184,0,.6)}
+.chip .ic{width:22px;height:22px}
+.section-head.sub{margin:3.4rem 0 1.6rem}
+.h-sub{font-size:1.7rem}
+
+/* Gown */
+.gown{background:linear-gradient(180deg,var(--blush),#fff)}
+.gown-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:4rem;align-items:center}
+.gown-img{background:#fff;border-radius:24px;box-shadow:var(--shadow-lg);padding:1.2rem;text-align:center}
+.gown-img img{width:auto;max-width:100%;max-height:560px;height:auto;object-fit:contain;display:inline-block}
+.dealer{display:block;width:200px;height:auto;margin-bottom:1.2rem}
+.gcredit{background:#fff;border:1px dashed #e7a9bd;border-radius:14px;padding:.9rem 1.1rem;color:#7a1f45}
+@media (max-width:860px){.gown-grid{grid-template-columns:1fr;gap:2rem}.gown-img{max-width:360px}}
+
+/* Specials */
+.specials{position:relative;overflow:hidden;color:#cfd8ff;background:radial-gradient(800px 400px at 100% 0%,rgba(36,67,199,.55),transparent 60%),linear-gradient(140deg,var(--ink-900),var(--ink))}
+.specials h2{color:#fff}
+.specials .fine{font-size:.85rem;color:#9fabdc}
+.specials-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:3rem;align-items:center}
+.cpns{display:grid;gap:1.2rem}
+.coupon{position:relative;background:#fff;color:var(--text);border-radius:20px;padding:1.6rem 1.8rem;text-align:center;box-shadow:var(--shadow-lg)}
+.coupon::before,.coupon::after{content:"";position:absolute;top:50%;width:26px;height:26px;border-radius:50%;background:var(--ink);transform:translateY(-50%)}
+.coupon::before{left:-13px}.coupon::after{right:-13px}
+.coupon strong{display:block;font-family:var(--serif);font-size:clamp(1.5rem,3vw,2rem);color:var(--ink);line-height:1.15;margin:.4rem 0 .8rem}
+.coupon p{margin:0 0 .4rem}
+.coupon.reward{background:var(--tag)}
+.coupon.reward img{max-height:70px;width:auto;margin:0 auto .2rem;display:block}
+.coupon.dec{border:2px dashed var(--tag)}
+.dtag{display:inline-block;background:var(--ink);color:#fff;font:700 .72rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:.45rem .8rem;border-radius:999px}
+.cfine{font-size:.82rem;color:var(--muted)}
+@media (max-width:900px){.specials-grid{grid-template-columns:1fr}}
+
+/* Locations */
+.loc{padding:2rem;border-top:5px solid var(--tag)}
+.loc h3{display:flex;align-items:center;gap:.5rem;font-size:1.6rem}
+.loc h3 .ic{color:var(--ink2)}
+.addr{font-style:normal;color:var(--muted);margin:0 0 .6rem}
+.tel{display:inline-flex;align-items:center;gap:.5rem;font-weight:800;font-size:1.35rem;color:var(--ink);text-decoration:none;margin:.2rem 0 .8rem}
+.loc table{width:100%;border-collapse:collapse;margin:0 0 1rem}
+.loc th,.loc td{text-align:left;padding:.55rem 0;border-bottom:1px solid var(--line);font-size:.97rem}
+.loc th{color:var(--ink);font-weight:600;width:45%}
+.note{color:var(--green);font-weight:600;font-size:.95rem}
+.loc-cta{display:flex;flex-wrap:wrap;gap:.6rem}
+.area{margin-top:1.6rem;background:var(--steam);border-radius:20px;padding:1.6rem 1.8rem}
+.area h3{font-size:1.25rem}
+.area p{margin:0}
+
+/* Jobs */
+.jobs-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:3.5rem;align-items:center}
+.jobs-img{width:100%;border-radius:24px;box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover}
+.jobs h3{font-size:1.2rem;margin-top:1.4rem}
+.pills{list-style:none;padding:0;margin:0 0 1.6rem;display:flex;flex-wrap:wrap;gap:.5rem}
+.pills li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:.4rem .95rem;font-size:.92rem;font-weight:600;color:var(--ink)}
+@media (max-width:900px){.jobs-grid{grid-template-columns:1fr}}
+
+/* Forms */
+.panel{position:relative;background:#fff;color:var(--text);border-radius:22px;padding:2rem;box-shadow:var(--shadow-lg);margin-top:1.6rem;border:1px solid var(--line)}
+.panel h3{display:flex;align-items:center;gap:.5rem}
+.xbtn{position:absolute;top:.8rem;right:.8rem;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:1.4rem;cursor:pointer;color:var(--ink)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form .full{grid-column:1/-1}
+.form label{display:block;font-weight:600;font-size:.92rem;color:var(--ink);margin-bottom:.35rem}
+.form input,.form select,.form textarea{width:100%;font:inherit;font-size:1rem;padding:.75rem .9rem;border:1px solid #cfd6ea;border-radius:12px;background:#fbfcff;color:var(--text);min-height:48px}
+.form textarea{min-height:110px;resize:vertical}
+.form input:focus,.form select:focus,.form textarea:focus{outline:3px solid rgba(255,204,31,.7);border-color:var(--ink2);background:#fff}
+.fmsg{grid-column:1/-1;font-weight:600;margin:0}
+.warn{grid-column:1/-1;font-size:.85rem;color:var(--muted);margin:0}
+@media (max-width:600px){.form{grid-template-columns:1fr}.panel{padding:1.4rem}}
+
+/* FAQ */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:3.5rem;align-items:start}
+.faq-head{position:sticky;top:110px}
+.faqlist details{margin:0 0 .7rem}
+@media (max-width:900px){.faq-grid{grid-template-columns:1fr;gap:1.5rem}.faq-head{position:static}}
+
+/* Contact */
+.contact{color:#cfd8ff;background:linear-gradient(140deg,var(--ink),var(--ink-900))}
+.contact h2,.contact h3{color:#fff}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start}
+.call{display:flex;align-items:center;gap:.6rem;color:#fff;font-weight:700;font-size:1.15rem;text-decoration:none;margin:0 0 .7rem}
+.call:hover{color:var(--tag)}
+@media (max-width:900px){.contact-grid{grid-template-columns:1fr;gap:2rem}}
+</style>

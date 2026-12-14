@@ -1,0 +1,149 @@
+{
+ "alterations": {
+  "variant": "content",
+  "heroTitle": "Alterations &amp; Tailoring in Baytown, TX",
+  "heroLead": "An expert seamstress for all of your alteration needs, at both Custom Cleaners stores.",
+  "crumb": "Alterations &amp; Tailoring in Baytown, TX"
+ },
+ "comforter-curtain-cleaning": {
+  "variant": "content",
+  "heroTitle": "Comforter, Curtain &amp; Drape Cleaning in Baytown, TX",
+  "heroLead": "Big items cleaned right, so your home looks and feels its best.",
+  "crumb": "Comforter, Curtain &amp; Drape Cleaning in Baytown, TX"
+ },
+ "comforter-release": {
+  "variant": "doc",
+  "heroTitle": "Comforter Release",
+  "heroLead": "Terms, conditions and release agreement",
+  "crumb": "Comforter Release",
+  "css": true
+ },
+ "curtain-drapery-release": {
+  "variant": "doc",
+  "heroTitle": "Curtain &amp; Drapery Release",
+  "heroLead": "Terms, conditions and release agreement",
+  "crumb": "Curtain &amp; Drapery Release",
+  "css": true
+ },
+ "dry-cleaners-crosby-tx": {
+  "variant": "content",
+  "heroTitle": "Dry Cleaners Near Crosby, TX",
+  "heroLead": "Family owned dry cleaning and laundry for Crosby, from two Baytown stores just down the road. Since 1996.",
+  "crumb": "Dry Cleaners Near Crosby, TX"
+ },
+ "dry-cleaners-highlands-tx": {
+  "variant": "content",
+  "heroTitle": "Dry Cleaners Near Highlands, TX",
+  "heroLead": "Family owned dry cleaning and laundry for Highlands, from two Baytown stores just down the road. Since 1996.",
+  "crumb": "Dry Cleaners Near Highlands, TX"
+ },
+ "dry-cleaners-mont-belvieu-tx": {
+  "variant": "content",
+  "heroTitle": "Dry Cleaners Near Mont Belvieu, TX",
+  "heroLead": "Family owned dry cleaning and laundry for Mont Belvieu, from two Baytown stores just down the road. Since 1996.",
+  "crumb": "Dry Cleaners Near Mont Belvieu, TX"
+ },
+ "dry-cleaning": {
+  "variant": "content",
+  "heroTitle": "Dry Cleaning in Baytown, TX",
+  "heroLead": "Every garment dry cleaned with exceptional care, by a family owned Baytown cleaner since 1996.",
+  "crumb": "Dry Cleaning in Baytown, TX"
+ },
+ "garth-rd": {
+  "variant": "content",
+  "heroTitle": "Custom Cleaners, Garth Rd",
+  "heroLead": "Family owned dry cleaner and laundry in Baytown, Texas since 1996",
+  "crumb": "Custom Cleaners, Garth Rd"
+ },
+ "heavy-spots-stains-release": {
+  "variant": "doc",
+  "heroTitle": "Heavy Spots/Stains",
+  "heroLead": "Terms, conditions and release agreement",
+  "crumb": "Heavy Spots/Stains",
+  "css": true
+ },
+ "house-keeping": {
+  "variant": "doc",
+  "heroTitle": "House Keeping",
+  "crumb": "House Keeping",
+  "css": true
+ },
+ "hwy-146": {
+  "variant": "content",
+  "heroTitle": "Custom Cleaners, Hwy 146",
+  "heroLead": "Family owned dry cleaner and laundry in Baytown, Texas since 1996",
+  "crumb": "Custom Cleaners, Hwy 146"
+ },
+ "leather-suede-cleaning": {
+  "variant": "content",
+  "heroTitle": "Leather &amp; Suede Cleaning in Baytown, TX",
+  "heroLead": "Bring aged, lusterless leather back to a fresh look and feel.",
+  "crumb": "Leather &amp; Suede Cleaning in Baytown, TX"
+ },
+ "pickup-and-delivery": {
+  "variant": "app",
+  "css": true,
+  "scripts": true
+ },
+ "privacy-policy": {
+  "variant": "content",
+  "heroTitle": "Privacy Policy",
+  "heroLead": "Last updated November 26, 2026",
+  "crumb": "Privacy Policy"
+ },
+ "review": {
+  "variant": "bare",
+  "post": true,
+  "css": true,
+  "pre": true
+ },
+ "reviews": {
+  "variant": "app",
+  "css": true,
+  "scripts": true
+ },
+ "shirt-laundry": {
+  "variant": "content",
+  "heroTitle": "Shirt Laundry in Baytown, TX",
+  "heroLead": "Whites kept bright and colors kept vibrant, with starch included at no extra cost.",
+  "crumb": "Shirt Laundry in Baytown, TX"
+ },
+ "suede-leather-release": {
+  "variant": "doc",
+  "heroTitle": "Suede &amp; Leather Release",
+  "heroLead": "Terms, conditions and release agreement",
+  "crumb": "Suede &amp; Leather Release",
+  "css": true
+ },
+ "survey": {
+  "variant": "app",
+  "css": true,
+  "scripts": true
+ },
+ "terms-and-conditions": {
+  "variant": "doc",
+  "heroTitle": "General Terms and Conditions",
+  "heroLead": "By leaving any article for service with us, it is understood and agreed that the customer accepts and is bound by the terms and conditions outlined herein",
+  "crumb": "General Terms and Conditions",
+  "css": true
+ },
+ "wash-and-fold": {
+  "variant": "content",
+  "heroTitle": "Wash and Fold Laundry in Baytown, TX",
+  "heroLead": "Drop off your everyday laundry and pick it up clean, dried and neatly folded the next business day.",
+  "crumb": "Wash and Fold Laundry in Baytown, TX"
+ },
+ "wedding-gown-preservation": {
+  "variant": "app",
+  "css": true,
+  "scripts": true,
+  "pre": true
+ },
+ "wedding-gown-release": {
+  "variant": "doc",
+  "heroTitle": "Wedding Gown Cleaning and Preservation",
+  "heroLead": "Terms, conditions and release agreement",
+  "crumb": "Wedding Gown Cleaning and Preservation",
+  "css": true
+ }
+}

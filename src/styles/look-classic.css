@@ -1,0 +1,60 @@
+/* Look: close to the original site (navy header, bright blue bubble hero,
+   red login button, serif headings), refreshed with cleaner spacing and cards. */
+html[data-look=classic]{--ink:#0a1a7a;--ink-900:#071257;--ink2:#1a2fa8;--red:#e0262f}
+html[data-look=classic] .topbar{background:#eef1fb;color:var(--ink)}
+html[data-look=classic] .topbar a{color:var(--ink)!important}
+html[data-look=classic] .topbar .ostat .os{color:#4b5577!important}
+html[data-look=classic] .topbar .ostat.is-closed{color:var(--red)!important}
+html[data-look=classic] .topbar .ostat.is-open{color:var(--green)!important}
+html[data-look=classic] .site-header{background:var(--ink)!important;border-bottom:0!important;box-shadow:0 4px 18px rgba(7,18,87,.25)!important}
+html[data-look=classic] .brand img{background:#fff;border-radius:10px;padding:4px 10px;height:48px}
+html[data-look=classic] .brand .tag{color:#c9d3ff!important;border-color:rgba(255,255,255,.2)!important}
+html[data-look=classic] .brand .tag b{color:#fff!important}
+html[data-look=classic] .site-nav a{color:#fff!important}
+html[data-look=classic] .site-nav a:hover,html[data-look=classic] .site-nav a[aria-current=page]{background:rgba(255,255,255,.12)!important;color:#fff!important}
+html[data-look=classic] .site-nav a.login{background:var(--red)!important;color:#fff!important}
+html[data-look=classic] .site-nav a.login:hover{background:#c41e26!important}
+html[data-look=classic] .menu{background:transparent!important;color:#fff!important;border-color:rgba(255,255,255,.35)!important}
+@media (max-width:960px){html[data-look=classic] .site-nav{background:var(--ink)!important}}
+/* Bubble hero */
+html[data-look=classic] .hero,html[data-look=classic] .page-hero,html[data-look=classic] .specials{background:
+  radial-gradient(circle at 78% 22%,rgba(255,255,255,.22) 0 2px,transparent 3px),
+  radial-gradient(900px 520px at 85% 0%,#3b63ff 0%,transparent 60%),
+  linear-gradient(135deg,#0d1f9e 0%,#1736d6 55%,#2f5bff 100%)!important}
+html[data-look=classic] .hero::before,html[data-look=classic] .page-hero::after,html[data-look=classic] .specials::after{content:""!important;position:absolute!important;inset:0!important;width:auto!important;height:auto!important;border-radius:0!important;pointer-events:none;mask-image:none!important;
+  background-image:
+  radial-gradient(circle at 35% 35%,rgba(255,255,255,.75) 0 9%,transparent 10%),
+  radial-gradient(circle,transparent 0 64%,rgba(255,255,255,0.75) 65% 69%,transparent 70%),
+  radial-gradient(circle at 35% 35%,rgba(255,255,255,.75) 0 9%,transparent 10%),
+  radial-gradient(circle,transparent 0 64%,rgba(255,255,255,0.65) 65% 69%,transparent 70%),
+  radial-gradient(circle at 35% 35%,rgba(255,255,255,.75) 0 9%,transparent 10%),
+  radial-gradient(circle,transparent 0 64%,rgba(255,255,255,0.7) 65% 69%,transparent 70%),
+  radial-gradient(circle at 35% 35%,rgba(255,255,255,.75) 0 9%,transparent 10%),
+  radial-gradient(circle,transparent 0 64%,rgba(255,255,255,0.6) 65% 69%,transparent 70%),
+  radial-gradient(circle at 35% 35%,rgba(255,255,255,.75) 0 9%,transparent 10%),
+  radial-gradient(circle,transparent 0 64%,rgba(255,255,255,0.6) 65% 69%,transparent 70%),
+  radial-gradient(circle at 35% 35%,rgba(255,255,255,.75) 0 9%,transparent 10%),
+  radial-gradient(circle,transparent 0 64%,rgba(255,255,255,0.55) 65% 69%,transparent 70%),
+  radial-gradient(circle at 35% 35%,rgba(255,255,255,.75) 0 9%,transparent 10%),
+  radial-gradient(circle,transparent 0 64%,rgba(255,255,255,0.6) 65% 69%,transparent 70%),
+  radial-gradient(circle at 35% 35%,rgba(255,255,255,.75) 0 9%,transparent 10%),
+  radial-gradient(circle,transparent 0 64%,rgba(255,255,255,0.5) 65% 69%,transparent 70%)!important;
+  background-size:70px 70px,70px 70px,44px 44px,44px 44px,96px 96px,96px 96px,32px 32px,32px 32px,56px 56px,56px 56px,24px 24px,24px 24px,38px 38px,38px 38px,20px 20px,20px 20px!important;
+  background-position:86% 18%,86% 18%,70% 66%,70% 66%,95% 88%,95% 88%,58% 14%,58% 14%,76% 98%,76% 98%,77% 44%,77% 44%,99% 46%,99% 46%,64% 34%,64% 34%!important;
+  background-repeat:no-repeat!important}
+html[data-look=classic] .hero > .wrap,html[data-look=classic] .page-hero > .wrap{position:relative;z-index:1}
+@media (max-width:700px){html[data-look=classic] .hero::before,html[data-look=classic] .page-hero::after,html[data-look=classic] .specials::after{opacity:.7;background-size:42px 42px,42px 42px,26px 26px,26px 26px,56px 56px,56px 56px,20px 20px,20px 20px,34px 34px,34px 34px,16px 16px,16px 16px,24px 24px,24px 24px,14px 14px,14px 14px!important;background-position:88% 10%,88% 10%,70% 60%,70% 60%,96% 92%,96% 92%,60% 4%,60% 4%,45% 97%,45% 97%,80% 40%,80% 40%,99% 50%,99% 50%,92% 26%,92% 26%!important}}
+html[data-look=classic] .specials{position:relative}
+html[data-look=classic] .specials > .wrap{position:relative;z-index:1}
+html[data-look=classic] .hero h1{font-weight:700}
+html[data-look=classic] .hero .hero-p{color:#e3e8ff!important}
+html[data-look=classic] .trust li{background:rgba(255,255,255,.1)!important;border-color:rgba(255,255,255,.2)!important}
+html[data-look=classic] .trust span{color:#d7deff!important}
+html[data-look=classic] .q-card{border-top:4px solid var(--ink2)!important}
+html[data-look=classic] .q-promo{border-top-color:#e0a800!important}
+html[data-look=classic] .eyebrow{color:var(--ink2)}
+html[data-look=classic] .on-dark .eyebrow{color:var(--tag)!important}
+html[data-look=classic] .sameday{background:var(--ink)!important}
+html[data-look=classic] .contact{background:linear-gradient(135deg,var(--ink-900),var(--ink))!important}
+html[data-look=classic] .coupon::before,html[data-look=classic] .coupon::after{background:#1736d6!important}
+html[data-look=classic] .site-footer{background:var(--ink-900)}

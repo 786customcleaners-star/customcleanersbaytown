@@ -1,0 +1,49 @@
+---
+// Renders every page whose content lives in src/fragments/<slug>/.
+//   main.html   page content (edit this for copy changes)
+//   head.html   title, meta description, canonical and schema
+//   page.css    styles used only by this page (optional)
+//   scripts.html, pre.html, post.html  (optional)
+// src/data/pages.json picks the look: content (with sidebar), doc, app or bare.
+import Layout from '../layouts/Layout.astro';
+import VisitAside from '../components/VisitAside.astro';
+import pages from '../data/pages.json';
+import { applyHours } from '../data/business';
+
+const files = import.meta.glob('../fragments/*/*', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const frag = (slug: string, name: string) => applyHours(files[`../fragments/${slug}/${name}`] ?? '');
+
+export function getStaticPaths() {
+  return Object.keys(pages).map((slug) => ({ params: { slug } }));
+}
+const { slug } = Astro.params as { slug: string };
+const page = (pages as Record<string, any>)[slug];
+const v = page.variant as 'content' | 'doc' | 'app' | 'bare';
+const css = frag(slug, 'page.css');
+---
+<Layout headHtml={frag(slug, 'head.html')} chrome={v !== 'bare'} bodyClass={`pg-${slug} v-${v}`}>
+  {css && <style slot="head" is:inline set:html={css}></style>}
+  {page.pre && <Fragment slot="pre" set:html={frag(slug, 'pre.html')} />}
+  {(v === 'content' || v === 'doc') && (
+    <section class="page-hero">
+      <div class="wrap">
+        <p class="crumbs"><a href="/">Home</a><span aria-hidden="true">/</span><Fragment set:html={page.crumb} /></p>
+        <h1 set:html={page.heroTitle} />
+        {page.heroLead && <p class="lead" set:html={page.heroLead} />}
+      </div>
+    </section>
+  )}
+  {v === 'content' && (
+    <div class="page-body"><div class="wrap page-grid">
+      <article class="prose" set:html={frag(slug, 'main.html')} />
+      <VisitAside />
+    </div></div>
+  )}
+  {v === 'doc' && (
+    <div class="page-body"><div class="wrap page-narrow doc" set:html={frag(slug, 'main.html')} /></div>
+  )}
+  {v === 'app' && <div class="app-main" set:html={frag(slug, 'main.html')} />}
+  {v === 'bare' && <Fragment set:html={frag(slug, 'main.html')} />}
+  {page.post && <Fragment slot="post" set:html={frag(slug, 'post.html')} />}
+  {page.scripts && <Fragment slot="scripts" set:html={frag(slug, 'scripts.html')} />}
+</Layout>

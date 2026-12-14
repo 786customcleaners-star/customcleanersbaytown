@@ -1,0 +1,36 @@
+.card{background:#fff;border:1px solid var(--line);border-left:6px solid var(--tag);border-radius:12px;padding:1.4rem 1.5rem 1.4rem 2.6rem}
+.card ul{margin:0;padding:0}
+.card li{margin:0 0 .85rem;padding-left:.2rem}
+.card li:last-child{margin-bottom:0}
+.card li:first-child{font-weight:700;color:var(--ink)}
+@media(max-width:600px){.card{padding:1.1rem 1.1rem 1.1rem 2.2rem}}
+@media print{.card{border:0;border-left:3px solid #999}}
+.ribbon{display:inline-block;background:#e41824;color:#fff;font-family:var(--serif);font-size:1.3rem;padding:.5rem 1.4rem;border-radius:4px;margin:0 0 1.2rem;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.hero h1{margin:0;font-size:clamp(1.6rem,4vw,2.1rem)}
+.hero p{margin:.3rem 0 0;font-weight:600;color:var(--ink2)}
+.hero img{width:min(300px,100%);height:auto;border-radius:8px}
+form{background:#fff;border:1px solid var(--line);border-left:6px solid var(--tag);border-radius:12px;padding:1.4rem 1.6rem}
+fieldset{border:0;padding:0;margin:0 0 1.3rem;min-width:0}
+legend,label.l{display:block;font-weight:600;color:var(--ink);margin:0 0 .4rem;padding:0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-bottom:.7rem}
+input[type=text],input[type=tel],input[type=email],select,textarea{width:100%;font:inherit;font-size:1rem;padding:.7rem .8rem;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--text);min-height:46px}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--tag);border-color:var(--ink2)}
+.full{margin-bottom:.7rem}
+.opt{display:flex;gap:.6rem;align-items:flex-start;padding:.55rem .2rem;min-height:44px;cursor:pointer}
+.opt input{margin-top:.35rem;width:1.1rem;height:1.1rem;accent-color:var(--ink2);flex:none}
+.hp{display:none}
+textarea{min-height:110px;resize:vertical}
+.req{color:#b3121c}
+.intro{font-size:1.1rem;margin:0 0 1.5rem}
+button.go{background:var(--ink);color:#fff;border:0;border-radius:10px;font:inherit;font-weight:700;font-size:1.05rem;padding:.85rem 2rem;min-height:48px;cursor:pointer}
+button.go:hover{background:var(--ink2)}
+button.go[disabled]{opacity:.6;cursor:wait}
+button.alt{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+button.alt:hover{background:var(--steam)}
+#msg{margin:1rem 0 0;font-weight:600}
+.ok{color:#0a7a3a}
+.bad{color:#b3121c}
+@media(max-width:600px){.row{grid-template-columns:1fr}
+form{padding:1.1rem}
+.hero img{order:-1}}

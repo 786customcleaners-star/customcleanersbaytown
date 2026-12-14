@@ -1,0 +1,21 @@
+<script>
+(function(){
+ var f=document.getElementById('pf'),m=document.getElementById('msg'),b=f.querySelector('button.go');
+ f.addEventListener('submit',function(e){
+  e.preventDefault();
+  if(!f.checkValidity()){f.reportValidity();return;}
+  var d={},fd=new FormData(f);fd.forEach(function(v,k){d[k]=v;});
+  d._subject='Survey - '+d['First Name']+' '+d['Last Name'];
+  d._replyto=d['Email'];d._template='table';d._captcha='false';
+  b.disabled=true;m.className='';m.textContent='Sending...';
+  fetch('https://formsubmit.co/ajax/eicctexas@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)})
+  .then(function(r){return r.json();})
+  .then(function(j){
+   if(j&&(j.success===true||j.success==='true')){m.className='ok';m.textContent='Thank you! Your survey response was sent.';f.reset();}
+   else{throw new Error('fail');}
+  })
+  .catch(function(){m.className='bad';m.textContent='Sorry, something went wrong. Please call us at (832) 323-3745 or (281) 783-6669.';})
+  .then(function(){b.disabled=false;});
+ });
+})();
+</script>

@@ -1,0 +1,21 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { stores } from '../data/business';
+---
+<Layout title="Page Not Found | Custom Cleaners Baytown" robots="noindex, nofollow, noarchive">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="crumbs"><a href="/">Home</a><span aria-hidden="true">/</span>Page not found</p>
+      <h1>We can't find that page</h1>
+      <p class="lead">The page may have moved or the address may be mistyped. Everything you need is a click away: services, locations, hours and specials.</p>
+    </div>
+  </section>
+  <div class="page-body">
+    <div class="wrap" style="display:flex;flex-wrap:wrap;gap:.7rem">
+      <a class="btn btn-ink" href="/">Go to Home</a>
+      <a class="btn btn-ghost" href="/#services">Our Services</a>
+      <a class="btn btn-ghost" href="/#locations">Find a Location</a>
+      {stores.map((s) => <a class="btn btn-ghost" href={`tel:${s.tel}`}>Call {s.name} {s.phone}</a>)}
+    </div>
+  </div>
+</Layout>

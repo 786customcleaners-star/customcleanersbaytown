@@ -1,0 +1,23 @@
+---
+import { stores, hoursRows, business } from '../data/business';
+---
+<aside class="aside" aria-label="Visit us">
+  <div class="card">
+    <h2>Visit a Baytown store</h2>
+    <span data-open-status class="ostat" aria-live="polite"></span>
+    {stores.map((s) => (
+      <div class="st">
+        <strong><a href={s.page}>{s.name}</a></strong>
+        <p>{s.street}, {s.city}</p>
+        {s.note && <p>{s.note}</p>}
+        <a class="ph" href={`tel:${s.tel}`}>{s.phone}</a> · <a href={s.map} target="_blank" rel="noopener">Directions</a>
+      </div>
+    ))}
+    <p class="hrs">{hoursRows.map((r, i) => (<>{i > 0 && ' · '}<b>{r.day}</b> {r.time}</>))}</p>
+  </div>
+  <div class="card promo">
+    <h2>Free $5.00 dry clean</h2>
+    <p>Join our rewards program: 1 point for every dollar, plus member specials.</p>
+    <a class="btn btn-tag btn-sm" href={business.rewards} target="_blank" rel="noopener">Join rewards</a>
+  </div>
+</aside>
