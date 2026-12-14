@@ -1,0 +1,28 @@
+<script>
+(function(){
+ function show(id){['s1','s2','s4'].forEach(function(s){document.getElementById(s).hidden=(s!==id);});window.scrollTo(0,0);}
+ var fbh=document.getElementById('fbh'),fbSorry=fbh.textContent,fbNeutral='Share private feedback with us. Please rate us and let us know how we can do better.';
+ document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){if(b.getAttribute('data-go')==='s4'){fbh.textContent=b.getAttribute('data-fb')==='neutral'?fbNeutral:fbSorry;}show(b.getAttribute('data-go'));});});
+ function wire(id,subject,okText,after){
+  var f=document.getElementById(id),m=f.querySelector('.msg'),b=f.querySelector('button.go');
+  f.addEventListener('submit',function(e){
+   e.preventDefault();
+   if(!f.checkValidity()){f.reportValidity();return;}
+   var d={},fd=new FormData(f);fd.forEach(function(v,k){d[k]=v;});
+   d._subject=subject+' - '+d['First Name']+' '+d['Last Name'];
+   d._replyto=d['Email']||'';d._template='table';d._captcha='false';
+   if(!d._replyto)delete d._replyto;
+   b.disabled=true;m.className='msg';m.textContent='Sending...';
+   fetch('https://formsubmit.co/ajax/eicctexas@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)})
+   .then(function(r){return r.json();})
+   .then(function(j){
+    if(j&&(j.success===true||j.success==='true')){f.reset();if(after){after();}else{m.className='msg ok';m.textContent=okText;}}
+    else{throw new Error('fail');}
+   })
+   .catch(function(){m.className='msg bad';m.textContent='Sorry, something went wrong. Please call us at (832) 323-3745 or (281) 783-6669.';})
+   .then(function(){b.disabled=false;});
+  });
+ }
+  wire('f4','Customer Complaint','Thanks for your feedback! We will look into it.');
+})();
+</script>

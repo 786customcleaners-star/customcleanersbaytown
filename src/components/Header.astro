@@ -1,0 +1,51 @@
+---
+import { stores, business } from '../data/business';
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/#services', label: 'Services' },
+  { href: '/#locations', label: 'Locations' },
+  { href: '/#specials', label: 'Specials' },
+  { href: '/wedding-gown-preservation.html', label: 'Wedding Gowns' },
+  { href: '/#jobs', label: 'Jobs' },
+  { href: '/#contact', label: 'Contact' },
+];
+---
+<div class="topbar">
+  <div class="wrap">
+    <div class="tb-l">
+      <span data-open-status class="ostat" aria-live="polite"></span>
+      <span class="tb-hide">Family owned in Baytown since {business.since}</span>
+    </div>
+    <div class="tb-r">
+      {stores.map((s) => (
+        <a href={`tel:${s.tel}`}><svg class="ic" aria-hidden="true"><use href="#i-phone" /></svg><span class="tb-hide">{s.name}:&nbsp;</span>{s.phone}</a>
+      ))}
+    </div>
+  </div>
+</div>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="Custom Cleaners Baytown, home">
+      <img src="/img/logo.webp" width="407" height="140" alt="Custom Cleaners Baytown" />
+      <span class="tag"><b>Dry Cleaning &amp; Laundry</b>Baytown, Texas</span>
+    </a>
+    <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="nav"><span class="bars" aria-hidden="true"></span>Menu</button>
+    <nav class="site-nav" id="nav" aria-label="Main">
+      <ul>
+        {nav.map((n) => <li><a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a></li>)}
+        <li><a class="login" href={business.portal} target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-user" /></svg>Customer Login</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<script is:inline>
+(function(){
+ var btn=document.getElementById('menuBtn'),nav=document.getElementById('nav');
+ if(!btn||!nav)return;
+ function close(){nav.classList.remove('open');btn.setAttribute('aria-expanded','false')}
+ btn.addEventListener('click',function(){var o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
+ nav.addEventListener('click',function(e){if(e.target.closest('a'))close()});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){close();btn.focus()}});
+ document.addEventListener('click',function(e){if(nav.classList.contains('open')&&!nav.contains(e.target)&&!btn.contains(e.target))close()});
+})();
+</script>

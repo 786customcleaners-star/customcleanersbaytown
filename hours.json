@@ -1,5 +1,5 @@
 {
-  "_help": "Edit these hours, then run: python3 tools/sync_hours.py   It rewrites the website everywhere hours appear. Times are 24-hour HH:MM. Use null for closed. Both stores use the same hours.",
+  "_help": "Edit these hours and commit. The site rebuilds and updates every page, the open/closed badge and Google schema. Times are 24-hour HH:MM. Use null for closed. Both stores use the same hours.",
   "weekdays": [
     "06:30",
     "19:00"

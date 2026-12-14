@@ -1,0 +1,22 @@
+<script>
+(function(){
+ var f=document.getElementById('pf'),m=document.getElementById('msg'),b=f.querySelector('button[type=submit]');
+ var rb=f.querySelector('button[type=reset]');if(rb){rb.addEventListener('click',function(){m.textContent='';});}
+ f.addEventListener('submit',function(e){
+  e.preventDefault();
+  if(!f.checkValidity()){f.reportValidity();return;}
+  var d={},fd=new FormData(f);fd.forEach(function(v,k){d[k]=v;});
+  d._subject='Pickup and Delivery Request - '+(d['Organization Name']?d['Organization Name']+' - ':'')+d['First Name']+' '+d['Last Name'];
+  d._replyto=d['Email'];d._template='table';d._captcha='false';
+  b.disabled=true;m.className='';m.textContent='Sending...';
+  fetch('https://formsubmit.co/ajax/eicctexas@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)})
+  .then(function(r){return r.json();})
+  .then(function(j){
+   if(j&&(j.success===true||j.success==='true')){m.className='ok';m.textContent='Thank you! Your pickup and delivery request was sent. We will contact you to confirm.';f.reset();}
+   else{throw new Error('fail');}
+  })
+  .catch(function(){m.className='bad';m.textContent='Sorry, something went wrong. Please call us at (832) 323-3745 or (281) 783-6669.';})
+  .then(function(){b.disabled=false;});
+ });
+})();
+</script>

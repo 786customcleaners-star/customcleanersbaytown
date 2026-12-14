@@ -1,0 +1,29 @@
+<h1>Survey</h1>
+ <p class="intro">Please let us know if you would be interested in PICKUP &amp; DELIVERY SERVICE.</p>
+ <form id="pf" novalidate>
+  <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+  <fieldset><legend>Name <span class="req" aria-hidden="true">*</span></legend>
+   <div class="row"><input type="text" name="First Name" placeholder="First" autocomplete="given-name" required aria-label="First name"><input type="text" name="Last Name" placeholder="Last" autocomplete="family-name" required aria-label="Last name"></div>
+  </fieldset>
+  <fieldset><legend>Email <span class="req" aria-hidden="true">*</span></legend>
+   <input type="email" name="Email" autocomplete="email" required aria-label="Email">
+  </fieldset>
+  <fieldset><legend>Phone <span class="req" aria-hidden="true">*</span></legend>
+   <input type="tel" name="Phone" placeholder="(###) ###-####" autocomplete="tel" inputmode="tel" required aria-label="Phone">
+  </fieldset>
+  <fieldset><legend>Address</legend>
+   <div class="full"><input type="text" name="Street Address" placeholder="Street Address" autocomplete="address-line1" aria-label="Street address"></div>
+   <div class="full"><input type="text" name="Street Address Line 2" placeholder="Street Address Line 2" autocomplete="address-line2" aria-label="Street address line 2"></div>
+   <div class="row"><input type="text" name="City" placeholder="City" autocomplete="address-level2" aria-label="City"><input type="text" name="State" value="Texas" autocomplete="address-level1" aria-label="State"></div>
+   <div class="row"><input type="text" name="Postal / Zip Code" placeholder="Postal / Zip Code" autocomplete="postal-code" inputmode="numeric" aria-label="Postal or zip code"><select name="Country" aria-label="Country"><option>United States</option></select></div>
+  </fieldset>
+  <fieldset><legend>Are you interested in pickup and delivery service? <span class="req" aria-hidden="true">*</span></legend>
+   <label class="opt"><input type="radio" name="Interested in pickup and delivery" value="Yes" required><span>Yes</span></label>
+   <label class="opt"><input type="radio" name="Interested in pickup and delivery" value="No"><span>No</span></label>
+  </fieldset>
+  <fieldset><legend><label for="sg" class="l" style="margin:0">If you have any suggestions, we'd love to hear them!</label></legend>
+   <textarea id="sg" name="Suggestions" rows="4"></textarea>
+  </fieldset>
+  <button class="go" type="submit">Submit</button>
+  <p id="msg" role="status" aria-live="polite"></p>
+ </form>

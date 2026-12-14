@@ -1,0 +1,54 @@
+---
+// Site-wide page shell: <head>, top bar, header, footer, mobile call bar.
+// Hand-built pages pass title/description; ported pages pass their original
+// head tags (title, meta, canonical, schema) as `headHtml` so SEO is unchanged.
+import '../styles/global.css';
+import IconSprite from '../components/IconSprite.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+  robots?: string;
+  headHtml?: string;
+  chrome?: boolean; // false = no header/footer (e.g. the QR review page)
+  bodyClass?: string;
+}
+const { title, description, canonical, robots, headHtml = '', chrome = true, bodyClass } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1b6f" />
+  {title && <title>{title}</title>}
+  {description && <meta name="description" content={description} />}
+  {robots && <meta name="robots" content={robots} />}
+  {canonical && <link rel="canonical" href={canonical} />}
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <Fragment set:html={headHtml} />
+  <slot name="head" />
+  <style is:inline>html:not(.gcm) .cmo{display:none!important}</style>
+  <script is:inline>(function(){var m=new Date().getMonth();if(m===0||m===5||m===10)document.documentElement.classList.add("gcm");})();</script>
+</head>
+<body class={bodyClass}>
+  <IconSprite />
+  <a class="skip" href="#main">Skip to main content</a>
+  {chrome && <Header />}
+  <slot name="pre" />
+  <main id="main">
+    <slot />
+  </main>
+  <slot name="post" />
+  {chrome && <Footer />}
+  <script is:inline src="/status.js" defer></script>
+  {chrome && <script is:inline src="/announcements.js" defer></script>}
+  <slot name="scripts" />
+</body>
+</html>
