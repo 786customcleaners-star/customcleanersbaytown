@@ -56,19 +56,21 @@ const faqItems = faq.map((f) => ({ q: f.q, a: applyHours(f.a) }));
 <section class="quick">
   <div class="wrap quick-grid">
     {stores.map((s) => (
-      <div class="q-store">
+      <div class="q-card">
         <span class="q-ic"><svg class="ic" aria-hidden="true"><use href="#i-pin" /></svg></span>
-        <div>
-          <strong><a href={s.page}>{s.name}</a></strong>
-          <span>{s.street}, {s.city}</span>
-          <a class="q-tel" href={`tel:${s.tel}`}>{s.phone}</a>
+        <strong><a href={s.page}>{s.name}</a></strong>
+        <span class="q-addr">{s.street}<br />{s.city}</span>
+        <div class="q-act">
+          <a class="btn btn-ink btn-sm" href={`tel:${s.tel}`}><svg class="ic" aria-hidden="true"><use href="#i-phone" /></svg>{s.phone}</a>
+          <a class="btn btn-ghost btn-sm" href={s.map} target="_blank" rel="noopener">Directions</a>
         </div>
       </div>
     ))}
-    <div class="q-store q-promo">
+    <div class="q-card q-promo">
       <span class="q-ic"><svg class="ic" aria-hidden="true"><use href="#i-gift" /></svg></span>
-      <div><strong>Free $5.00 dry clean</strong><span>When you join our rewards program</span></div>
-      <a class="btn btn-ink btn-sm" href={business.rewards} target="_blank" rel="noopener">Join</a>
+      <strong>Free $5.00 dry clean</strong>
+      <span class="q-addr">When you join our rewards program. Earn points on every visit.</span>
+      <div class="q-act"><a class="btn btn-ink btn-sm" href={business.rewards} target="_blank" rel="noopener">Join rewards</a></div>
     </div>
   </div>
 </section>
@@ -368,25 +370,27 @@ const faqItems = faq.map((f) => ({ q: f.q, a: applyHours(f.a) }));
 .h1sub{display:block;font:700 clamp(1rem,1.8vw,1.2rem)/1.3 var(--sans);letter-spacing:.02em;color:var(--tag);margin-top:1rem}
 .hero-p{font-size:clamp(1.05rem,1.6vw,1.18rem);color:#cfd8ff;max-width:56ch;margin:0 0 1.8rem}
 .cta{display:flex;flex-wrap:wrap;gap:.75rem}
-.trust{list-style:none;padding:0;margin:2.6rem 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.2rem;max-width:620px}
-.trust li{display:flex;flex-direction:column;border-left:2px solid rgba(255,204,31,.6);padding-left:.8rem}
+.trust{list-style:none;padding:0;margin:2.6rem 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem;max-width:860px}
+.trust li{display:flex;flex-direction:column;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:.9rem 1rem}
 .trust b{font-family:var(--serif);font-size:1.25rem;color:#fff;font-weight:600}
 .trust span{font-size:.82rem;color:#aab6e8}
-@media (max-width:1000px){.hero-grid{grid-template-columns:1fr}@media (max-width:560px){
+@media (max-width:1000px){.trust{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.trust{gap:.8rem}}
 /* Quick strip */
-.quick{position:relative;z-index:2;margin-top:-3.2rem}
-.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:1rem;border:1px solid var(--line)}
-.q-store{display:flex;align-items:center;gap:.9rem;padding:.8rem;border-radius:14px}
-.q-store + .q-store{border-left:1px solid var(--line)}
-.q-store div{flex:1;min-width:0}
-.q-store strong{display:block;font-family:var(--serif);font-size:1.15rem}
-.q-store strong a{color:var(--ink);text-decoration:none}
-.q-tel{font-weight:700;text-decoration:none;font-size:.95rem}
-.q-store span{display:block;font-size:.88rem;color:var(--muted)}
-.q-ic{flex:none;display:grid!important;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--sky);color:var(--ink2)}
-.q-promo .q-ic{background:#fff4c7;color:#8a6500}
-@media (max-width:960px){.quick-grid{grid-template-columns:1fr}.q-store + .q-store{border-left:0;border-top:1px solid var(--line)}}
-@media (max-width:420px){.q-store{flex-wrap:wrap}.q-store .btn{width:100%}}
+.quick{position:relative;z-index:2;margin-top:-3.4rem}
+.quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
+.q-card{display:flex;flex-direction:column;gap:.35rem;background:#fff;border:1px solid var(--line);border-radius:22px;padding:1.5rem 1.6rem;box-shadow:var(--shadow);border-top:4px solid var(--ink2)}
+.q-card strong{font-family:var(--serif);font-size:1.4rem;line-height:1.2}
+.q-card strong a{color:var(--ink);text-decoration:none}
+.q-addr{color:var(--muted);font-size:.95rem}
+.q-act{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:auto;padding-top:.8rem}
+.q-ic{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--sky);color:var(--ink2);margin-bottom:.4rem}
+.q-ic .ic{width:22px;height:22px}
+.q-promo{background:linear-gradient(145deg,#fff6cc,var(--tag));border-top-color:var(--tag-600)}
+.q-promo strong{color:var(--ink-900)}
+.q-promo .q-addr{color:#5b4a00}
+.q-promo .q-ic{background:#fff;color:#8a6500}
+@media (max-width:960px){.quick-grid{grid-template-columns:1fr}}
 
 /* About */
 .about{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
