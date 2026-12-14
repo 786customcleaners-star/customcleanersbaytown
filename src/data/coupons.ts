@@ -17,7 +17,7 @@ export const coupons = [
     title: '$10 off comforters and drapes',
     bold: 'Any comforter or drape order of $40 or more.',
     text: 'Both stores, through January 31, 2027. Show this coupon or say code WEB10 at drop-off.',
-    fine: 'One per household. Not valid with other offers or on alterations or same-day service.',
+    fine: 'One per household. Not valid with other offers or on leather, alterations, wedding gowns or same-day service.',
     start: '2027-01-01',
     end: '2027-01-31',
   },
