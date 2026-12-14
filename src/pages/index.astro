@@ -6,7 +6,7 @@ import faq from '../data/faq.json';
 import head from '../fragments/_home/head.html?raw';
 
 const services = [
-  { img: '/img/dry-cleaning-sign.webp', w: 640, h: 427, alt: 'Dry cleaning sign', icon: 'i-leaf', title: 'Dry Cleaning', href: '/dry-cleaning.html', link: 'More about dry cleaning',
+  { img: '/img/suit-jackets.webp', w: 640, h: 427, alt: 'Suit jackets on hangers after dry cleaning', icon: 'i-leaf', title: 'Dry Cleaning', href: '/dry-cleaning.html', link: 'More about dry cleaning',
     text: ['Every garment is dry cleaned with exceptional care. We use EcoSolv® dry cleaning fluid, an environmentally safe solution that is gentle on your clothing and on the environment.'] },
   { img: '/img/white-shirt.webp', w: 640, h: 427, alt: 'Crisp white shirt', icon: 'i-shirt', title: 'Shirt Laundering', href: '/shirt-laundry.html', link: 'More about shirt laundry',
     text: ['Our laundry service keeps your whites bright and your colors vibrant. We pre-treat every collar and cuff, remove all removable stains, and replace commonly broken buttons free of charge.', 'Starching for shirts and jeans is included at no additional cost, with light, medium, and heavy options available.'] },
@@ -63,7 +63,7 @@ const faqItems = faq.map((f) => ({ q: f.q, a: applyHours(f.a) }));
       <p>We invite you to experience our friendly service and quality cleaning firsthand, and to make us your cleaner. Our goal is to put a smile on your face and give you confidence in how you look, because we truly value our customers.</p>
     </div>
     <div class="gallery">
-      <figure class="g1"><img src="/img/jackets.webp" width="640" height="427" alt="Jackets on hangers after dry cleaning" loading="lazy" /><figcaption>Dry Cleaning</figcaption></figure>
+      <figure class="g1"><img src="/img/suit-jackets.webp" width="640" height="427" alt="Suit jackets on hangers after dry cleaning" loading="lazy" /><figcaption>Dry Cleaning</figcaption></figure>
       <figure><img src="/img/shirts-stack.webp" width="480" height="320" alt="Stack of freshly laundered shirts" loading="lazy" /><figcaption>Laundry Shirts</figcaption></figure>
       <figure><img src="/img/clothes-rail.webp" width="640" height="427" alt="Clothes on a hanging rail" loading="lazy" /><figcaption>Hanger Recycling</figcaption></figure>
     </div>
