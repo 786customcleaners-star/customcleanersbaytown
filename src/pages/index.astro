@@ -54,7 +54,6 @@ const faqItems = faq.map((f) => ({ q: f.q, a: applyHours(f.a) }));
       <img class="a1" src="/img/clothes-rail.webp" width="640" height="427" alt="" fetchpriority="high" />
       <img class="a2" src="/img/white-shirt.webp" width="640" height="427" alt="" />
       <img class="a3" src="/img/gown-box-woman.webp" width="520" height="795" alt="" />
-      <div class="badge"><span data-open-status class="ostat" aria-live="polite"></span><small>{hoursRows[0].day} {hoursRows[0].time}</small></div>
     </div>
   </div>
 </section>
@@ -383,10 +382,7 @@ const faqItems = faq.map((f) => ({ q: f.q, a: applyHours(f.a) }));
 .hero-art .a3{width:46%;height:86%;left:0;top:7%;object-position:center 25%}
 .hero-art .a1{width:50%;height:47%;right:0;top:0}
 .hero-art .a2{width:50%;height:47%;right:0;bottom:0}
-.badge{position:absolute;left:-1.2rem;bottom:2%;background:#fff;border-radius:16px;padding:.8rem 1.1rem;box-shadow:var(--shadow-lg);min-width:220px}
-.badge .ostat{margin:0;font-weight:600}
-.badge small{display:block;color:var(--muted);font-size:.8rem;margin-top:.15rem}
-@media (max-width:1000px){.hero-grid{grid-template-columns:1fr}.hero-art{height:380px;max-width:560px}.trust{grid-template-columns:repeat(2,minmax(0,1fr))}.badge{left:.6rem}}
+@media (max-width:1000px){.hero-grid{grid-template-columns:1fr}.hero-art{height:380px;max-width:560px}.trust{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.hero-art{height:300px}.trust{gap:1rem 1.4rem}}
 
 /* Quick strip */
