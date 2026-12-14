@@ -53,28 +53,6 @@ const faqItems = faq.map((f) => ({ q: f.q, a: applyHours(f.a) }));
   </div>
 </section>
 
-<section class="quick">
-  <div class="wrap quick-grid">
-    {stores.map((s) => (
-      <div class="q-card">
-        <span class="q-ic"><svg class="ic" aria-hidden="true"><use href="#i-pin" /></svg></span>
-        <strong><a href={s.page}>{s.name}</a></strong>
-        <span class="q-addr">{s.street}<br />{s.city}</span>
-        <div class="q-act">
-          <a class="btn btn-ink btn-sm" href={`tel:${s.tel}`}><svg class="ic" aria-hidden="true"><use href="#i-phone" /></svg>{s.phone}</a>
-          <a class="btn btn-ghost btn-sm" href={s.map} target="_blank" rel="noopener">Directions</a>
-        </div>
-      </div>
-    ))}
-    <div class="q-card q-promo">
-      <span class="q-ic"><svg class="ic" aria-hidden="true"><use href="#i-gift" /></svg></span>
-      <strong>Free $5.00 dry clean</strong>
-      <span class="q-addr">When you join our rewards program. Earn points on every visit.</span>
-      <div class="q-act"><a class="btn btn-ink btn-sm" href={business.rewards} target="_blank" rel="noopener">Join rewards</a></div>
-    </div>
-  </div>
-</section>
-
 <section class="section" id="about">
   <div class="wrap about">
     <div>
@@ -362,7 +340,7 @@ const faqItems = faq.map((f) => ({ q: f.q, a: applyHours(f.a) }));
 
 <style>
 /* Hero */
-.hero{position:relative;overflow:hidden;color:#dfe6ff;padding:clamp(3rem,7vw,5.5rem) 0 clamp(5rem,9vw,7rem);
+.hero{position:relative;overflow:hidden;color:#dfe6ff;padding:clamp(3rem,7vw,5.5rem) 0 clamp(3.5rem,7vw,5.5rem);
   background:radial-gradient(900px 500px at 90% 10%,rgba(36,67,199,.6),transparent 60%),radial-gradient(700px 400px at 0% 100%,rgba(255,204,31,.12),transparent 60%),linear-gradient(140deg,var(--ink-900) 0%,var(--ink) 55%,#16299a 100%)}
 .hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(180deg,#000,transparent 85%);pointer-events:none}
 .hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,820px);gap:3rem;align-items:center}
