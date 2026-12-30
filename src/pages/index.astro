@@ -172,7 +172,7 @@ const faqItems = faq.map((f) => ({ q: f.q, a: applyHours(f.a) }));
         <article class="card loc">
           <h3><svg class="ic" aria-hidden="true"><use href="#i-pin" /></svg>{s.name}</h3>
           <address class="addr">{s.street}<br />{s.city}</address>
-          <p data-open-status class="ostat" aria-live="polite"></p>
+          <p data-open-status={s.id} class="ostat" aria-live="polite"></p>
           <a class="tel" href={`tel:${s.tel}`}><svg class="ic" aria-hidden="true"><use href="#i-phone" /></svg>{s.phone}</a>
           <table>
             <caption class="sr">{s.name} hours</caption>
