@@ -37,10 +37,10 @@ var MESSAGES = [
     end: "2026-12-26"
   },
   {
-    id: "new-year-2027",
+    id: "new-year-2027-hwy146",
     type: "hours",
     title: "New Year's hours:",
-    text: "Thursday, Dec 31: 6:30am to 5pm. Closed Friday, Jan 1. Saturday, Jan 2: 8am to 5pm.",
+    text: "Thursday, Dec 31: 6:30am to 5pm. Closed Friday, Jan 1. Saturday, Jan 2: Garth Rd 8am to 5pm, Hwy 146 8am to 1pm.",
     link: "#locations",
     start: "2026-12-27",
     end: "2027-01-02"
