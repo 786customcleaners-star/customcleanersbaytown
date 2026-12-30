@@ -8,6 +8,8 @@ export const HOURS = hours as unknown as {
   saturday: [string, string];
   sunday: Range;
   special: Record<string, Range>;
+  /** Dates where one store differs from `special` (keys are store ids). */
+  special_by_store: Record<string, Record<string, Range>>;
 };
 
 /** "06:30" -> "6:30am", "19:00" -> "7:00pm" */
@@ -92,7 +94,11 @@ export function applyHours(html: string) {
 export function statusData() {
   const d = (v: Range) => (v ? [mins(v[0]), mins(v[1])] : null);
   const wk = d(HOURS.weekdays), sa = d(HOURS.saturday);
-  const special: Record<string, unknown> = {};
-  for (const [k, v] of Object.entries(HOURS.special)) special[k] = d(v);
-  return { hours: { 0: d(HOURS.sunday), 1: wk, 2: wk, 3: wk, 4: wk, 5: wk, 6: sa }, special };
+  const days = (o: Record<string, Range> = {}) =>
+    Object.fromEntries(Object.entries(o).map(([k, v]) => [k, d(v)]));
+  const badgeStores = stores.map(({ id, name }) => ({
+    id, name,
+    special: { ...days(HOURS.special), ...days(HOURS.special_by_store[id]) },
+  }));
+  return { hours: { 0: d(HOURS.sunday), 1: wk, 2: wk, 3: wk, 4: wk, 5: wk, 6: sa }, stores: badgeStores };
 }
